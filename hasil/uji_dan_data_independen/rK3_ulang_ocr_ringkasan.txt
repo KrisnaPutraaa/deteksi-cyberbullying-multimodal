@@ -1,0 +1,40 @@
+rK3 — RUNNING ULANG Teks + OCR dari nol (seluruh data, 5 fold)
+====================================================================================================
+Mulai   : 01-12-2026 23:01:56 WIB
+Selesai : 01-12-2026 23:12:42 WIB
+Model teks: gab_optimal[paper_cnn|unigram-bigram|x|top20|eksTFIDF|bobot][paper_bilstm1|unigram-trigram|-|top0]
+Teks + OCR: gab_optimal[paper_cnn|unigram-bigram|x|top20|ocr|eksTFIDF|bobot][paper_bilstm1|unigram-trigram|-|top0|ocr]
+Folder hasil latih ulang: /content/drive/MyDrive/TA_Krisna_Revisi_3/kode_r3/hasil_eksperimen_r3/runs_ulang_ocr
+
+Rata-rata 5 fold (uji)
+                           model  val_macro_f1  uji_accuracy  sd_accuracy  uji_precision  uji_recall  uji_f1  uji_macro_f1  sd_macro_f1  uji_roc_auc                   w_teks
+                     Teks (S4.3)        0.8302        0.8324       0.0068         0.8000      0.7718  0.7855        0.8240       0.0067       0.8917                         
+           Teks + OCR (lama, S5)        0.8111        0.8201       0.0051         0.7778      0.7674  0.7722        0.8118       0.0051       0.8798                         
+              Teks + OCR (ULANG)        0.8111        0.8195       0.0058         0.7791      0.7634  0.7707        0.8108       0.0053       0.8794                         
+Late: Teks + OCR (ULANG) + VGG16        0.8165        0.8227       0.0085         0.7841      0.7663  0.7746        0.8142       0.0077       0.8799 0.65/0.60/0.65/0.60/1.00
+
+Teks + OCR (ULANG) vs Teks saja: selisih akurasi -1.30 poin | lebih akurat di 0/5 fold | McNemar b(hanya OCR benar)=1897, c(hanya Teks benar)=2463, p=1.05e-17
+FP Teks 3356 -> Teks+OCR 3776 | FN Teks 3959 -> Teks+OCR 4105
+
+Per fold:
+                           model  fold  uji_accuracy  uji_macro_f1  uji_f1  val_macro_f1  w_teks
+                     Teks (S4.3)     0        0.8351        0.8253  0.7837        0.8357     NaN
+                     Teks (S4.3)     1        0.8238        0.8161  0.7786        0.8324     NaN
+                     Teks (S4.3)     2        0.8331        0.8257  0.7897        0.8212     NaN
+                     Teks (S4.3)     3        0.8417        0.8335  0.7966        0.8255     NaN
+                     Teks (S4.3)     4        0.8285        0.8194  0.7789        0.8362     NaN
+           Teks + OCR (lama, S5)     0        0.8202        0.8117  0.7717        0.8108     NaN
+           Teks + OCR (lama, S5)     1        0.8136        0.8073  0.7725        0.8122     NaN
+           Teks + OCR (lama, S5)     2        0.8220        0.8116  0.7673        0.8136     NaN
+           Teks + OCR (lama, S5)     3        0.8274        0.8202  0.7845        0.8060     NaN
+           Teks + OCR (lama, S5)     4        0.8175        0.8080  0.7652        0.8130     NaN
+              Teks + OCR (ULANG)     0        0.8207        0.8120  0.7715        0.8094     NaN
+              Teks + OCR (ULANG)     1        0.8113        0.8055  0.7720        0.8087     NaN
+              Teks + OCR (ULANG)     2        0.8215        0.8105  0.7648        0.8136     NaN
+              Teks + OCR (ULANG)     3        0.8269        0.8191  0.7815        0.8068     NaN
+              Teks + OCR (ULANG)     4        0.8169        0.8071  0.7635        0.8171     NaN
+Late: Teks + OCR (ULANG) + VGG16     0        0.8214        0.8121  0.7705        0.8188    0.65
+Late: Teks + OCR (ULANG) + VGG16     1        0.8126        0.8071  0.7745        0.8151    0.60
+Late: Teks + OCR (ULANG) + VGG16     2        0.8314        0.8214  0.7794        0.8183    0.65
+Late: Teks + OCR (ULANG) + VGG16     3        0.8314        0.8232  0.7851        0.8133    0.60
+Late: Teks + OCR (ULANG) + VGG16     4        0.8169        0.8071  0.7635        0.8171    1.00

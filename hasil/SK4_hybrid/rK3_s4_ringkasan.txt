@@ -1,0 +1,110 @@
+rK3 S4 — S4.1 Hybrid tanpa ekspansi, S4.2 ekspansi berbobot, S4.3 Hybrid gabungan konfigurasi optimal
+==============================================================================================================
+Cabang CNN    : paper_cnn|unigram-bigram|x|top20|eksTFIDF|bobot
+Cabang BiLSTM : paper_bilstm1|unigram-trigram|-|top0
+Rata-rata 5 fold (uji); pemenang = Macro-F1 VALIDASI
+                                       model  val_macro_f1  uji_accuracy  sd_accuracy  uji_precision  uji_recall  uji_f1  uji_macro_f1  sd_macro_f1  uji_roc_auc
+                              tanpa ekspansi        0.8267        0.8306       0.0092         0.7909      0.7816  0.7859        0.8229       0.0083       0.8923
+                             x Top-5 (bobot)        0.8237        0.8267       0.0052         0.7792      0.7875  0.7832        0.8194       0.0046       0.8889
+                            x Top-10 (bobot)        0.8232        0.8265       0.0084         0.7781      0.7891  0.7834        0.8193       0.0077       0.8885
+                            x Top-15 (bobot)        0.8211        0.8262       0.0087         0.7772      0.7900  0.7833        0.8191       0.0080       0.8882
+                            x Top-20 (bobot)        0.8212        0.8265       0.0078         0.7829      0.7812  0.7817        0.8188       0.0066       0.8880
+                        berita Top-5 (bobot)        0.8173        0.8249       0.0063         0.7817      0.7768  0.7791        0.8170       0.0059       0.8867
+                       berita Top-10 (bobot)        0.8165        0.8211       0.0088         0.7713      0.7831  0.7769        0.8138       0.0081       0.8848
+                       berita Top-15 (bobot)        0.8135        0.8187       0.0057         0.7708      0.7751  0.7727        0.8109       0.0049       0.8832
+                       berita Top-20 (bobot)        0.8105        0.8188       0.0060         0.7748      0.7684  0.7713        0.8106       0.0050       0.8820
+                      gabungan Top-5 (bobot)        0.8184        0.8252       0.0089         0.7780      0.7853  0.7813        0.8178       0.0079       0.8881
+                     gabungan Top-10 (bobot)        0.8178        0.8242       0.0070         0.7773      0.7828  0.7798        0.8167       0.0059       0.8859
+                     gabungan Top-15 (bobot)        0.8135        0.8230       0.0102         0.7741      0.7855  0.7793        0.8157       0.0090       0.8849
+                     gabungan Top-20 (bobot)        0.8153        0.8213       0.0069         0.7709      0.7838  0.7772        0.8139       0.0062       0.8839
+Hybrid gabungan optimal (CNN S3 + BiLSTM S3)        0.8302        0.8324       0.0068         0.8000      0.7718  0.7855        0.8240       0.0067       0.8917
+PEMENANG S4 (validasi): Hybrid gabungan optimal (CNN S3 + BiLSTM S3)
+
+McNemar tiap varian vs TANPA ekspansi (koreksi Holm, 13 uji):
+                                                  perbandingan  selisih_poin fold    b    c            p       p_holm
+                             x Top-5 (bobot) vs tanpa ekspansi         -0.40  1/5 1389 1562 1.539949e-03 6.151983e-03
+                            x Top-10 (bobot) vs tanpa ekspansi         -0.41  1/5 1525 1706 1.537996e-03 6.151983e-03
+                            x Top-15 (bobot) vs tanpa ekspansi         -0.44  1/5 1575 1769 8.427249e-04 4.213625e-03
+                            x Top-20 (bobot) vs tanpa ekspansi         -0.41  1/5 1612 1793 2.033123e-03 6.151983e-03
+                        berita Top-5 (bobot) vs tanpa ekspansi         -0.57  1/5 1376 1627 5.004746e-06 3.503322e-05
+                       berita Top-10 (bobot) vs tanpa ekspansi         -0.95  0/5 1473 1887 9.765716e-13 1.074229e-11
+                       berita Top-15 (bobot) vs tanpa ekspansi         -1.19  0/5 1567 2088 6.955846e-18 9.042599e-17
+                       berita Top-20 (bobot) vs tanpa ekspansi         -1.18  0/5 1624 2139 4.779286e-17 5.735143e-16
+                      gabungan Top-5 (bobot) vs tanpa ekspansi         -0.55  0/5 1495 1733 3.003944e-05 1.802366e-04
+                     gabungan Top-10 (bobot) vs tanpa ekspansi         -0.65  0/5 1594 1876 1.817246e-06 1.453796e-05
+                     gabungan Top-15 (bobot) vs tanpa ekspansi         -0.76  0/5 1662 1994 4.304551e-08 3.874096e-07
+                     gabungan Top-20 (bobot) vs tanpa ekspansi         -0.94  0/5 1698 2107 3.579804e-11 3.579804e-10
+Hybrid gabungan optimal (CNN S3 + BiLSTM S3) vs tanpa ekspansi          0.18  3/5 1007  928 7.617088e-02 7.617088e-02
+
+Per fold:
+                                       model  fold  uji_accuracy  uji_macro_f1  uji_f1  val_macro_f1
+                              tanpa ekspansi     0        0.8321        0.8228  0.7825        0.8358
+                              tanpa ekspansi     1        0.8168        0.8107  0.7768        0.8289
+                              tanpa ekspansi     2        0.8329        0.8246  0.7867        0.8223
+                              tanpa ekspansi     3        0.8423        0.8341  0.7972        0.8198
+                              tanpa ekspansi     4        0.8291        0.8219  0.7863        0.8265
+                             x Top-5 (bobot)     0        0.8256        0.8179  0.7803        0.8257
+                             x Top-5 (bobot)     1        0.8181        0.8121  0.7787        0.8269
+                             x Top-5 (bobot)     2        0.8295        0.8218  0.7846        0.8214
+                             x Top-5 (bobot)     3        0.8315        0.8236  0.7863        0.8148
+                             x Top-5 (bobot)     4        0.8286        0.8215  0.7860        0.8297
+                            x Top-10 (bobot)     0        0.8214        0.8139  0.7767        0.8228
+                            x Top-10 (bobot)     1        0.8150        0.8093  0.7764        0.8256
+                            x Top-10 (bobot)     2        0.8357        0.8279  0.7913        0.8255
+                            x Top-10 (bobot)     3        0.8325        0.8249  0.7883        0.8129
+                            x Top-10 (bobot)     4        0.8278        0.8205  0.7844        0.8290
+                            x Top-15 (bobot)     0        0.8257        0.8174  0.7782        0.8279
+                            x Top-15 (bobot)     1        0.8123        0.8067  0.7736        0.8269
+                            x Top-15 (bobot)     2        0.8340        0.8261  0.7891        0.8219
+                            x Top-15 (bobot)     3        0.8333        0.8261  0.7907        0.8093
+                            x Top-15 (bobot)     4        0.8255        0.8191  0.7850        0.8194
+                            x Top-20 (bobot)     0        0.8249        0.8172  0.7794        0.8274
+                            x Top-20 (bobot)     1        0.8153        0.8096  0.7766        0.8264
+                            x Top-20 (bobot)     2        0.8343        0.8260  0.7878        0.8188
+                            x Top-20 (bobot)     3        0.8334        0.8244  0.7844        0.8082
+                            x Top-20 (bobot)     4        0.8244        0.8170  0.7802        0.8250
+                        berita Top-5 (bobot)     0        0.8255        0.8161  0.7746        0.8204
+                        berita Top-5 (bobot)     1        0.8184        0.8119  0.7768        0.8239
+                        berita Top-5 (bobot)     2        0.8209        0.8129  0.7741        0.8099
+                        berita Top-5 (bobot)     3        0.8348        0.8267  0.7893        0.8112
+                        berita Top-5 (bobot)     4        0.8247        0.8173  0.7806        0.8213
+                       berita Top-10 (bobot)     0        0.8218        0.8132  0.7731        0.8178
+                       berita Top-10 (bobot)     1        0.8099        0.8042  0.7709        0.8192
+                       berita Top-10 (bobot)     2        0.8214        0.8134  0.7748        0.8129
+                       berita Top-10 (bobot)     3        0.8343        0.8266  0.7901        0.8136
+                       berita Top-10 (bobot)     4        0.8182        0.8114  0.7756        0.8193
+                       berita Top-15 (bobot)     0        0.8221        0.8128  0.7711        0.8134
+                       berita Top-15 (bobot)     1        0.8136        0.8065  0.7694        0.8193
+                       berita Top-15 (bobot)     2        0.8176        0.8095  0.7702        0.8084
+                       berita Top-15 (bobot)     3        0.8267        0.8185  0.7800        0.8105
+                       berita Top-15 (bobot)     4        0.8135        0.8073  0.7727        0.8160
+                       berita Top-20 (bobot)     0        0.8181        0.8097  0.7699        0.8089
+                       berita Top-20 (bobot)     1        0.8101        0.8032  0.7663        0.8173
+                       berita Top-20 (bobot)     2        0.8209        0.8117  0.7700        0.8054
+                       berita Top-20 (bobot)     3        0.8268        0.8172  0.7753        0.8038
+                       berita Top-20 (bobot)     4        0.8182        0.8113  0.7751        0.8168
+                      gabungan Top-5 (bobot)     0        0.8286        0.8196  0.7794        0.8233
+                      gabungan Top-5 (bobot)     1        0.8101        0.8046  0.7715        0.8169
+                      gabungan Top-5 (bobot)     2        0.8298        0.8211  0.7816        0.8158
+                      gabungan Top-5 (bobot)     3        0.8326        0.8257  0.7908        0.8101
+                      gabungan Top-5 (bobot)     4        0.8247        0.8180  0.7832        0.8261
+                     gabungan Top-10 (bobot)     0        0.8279        0.8194  0.7803        0.8280
+                     gabungan Top-10 (bobot)     1        0.8130        0.8073  0.7742        0.8177
+                     gabungan Top-10 (bobot)     2        0.8303        0.8214  0.7814        0.8146
+                     gabungan Top-10 (bobot)     3        0.8279        0.8206  0.7845        0.8071
+                     gabungan Top-10 (bobot)     4        0.8216        0.8146  0.7784        0.8217
+                     gabungan Top-15 (bobot)     0        0.8254        0.8170  0.7779        0.8207
+                     gabungan Top-15 (bobot)     1        0.8061        0.8010  0.7689        0.8152
+                     gabungan Top-15 (bobot)     2        0.8317        0.8227  0.7827        0.8129
+                     gabungan Top-15 (bobot)     3        0.8300        0.8230  0.7877        0.8014
+                     gabungan Top-15 (bobot)     4        0.8219        0.8150  0.7792        0.8171
+                     gabungan Top-20 (bobot)     0        0.8216        0.8141  0.7767        0.8208
+                     gabungan Top-20 (bobot)     1        0.8119        0.8056  0.7707        0.8211
+                     gabungan Top-20 (bobot)     2        0.8263        0.8178  0.7783        0.8114
+                     gabungan Top-20 (bobot)     3        0.8292        0.8217  0.7852        0.8060
+                     gabungan Top-20 (bobot)     4        0.8173        0.8106  0.7749        0.8171
+Hybrid gabungan optimal (CNN S3 + BiLSTM S3)     0        0.8351        0.8253  0.7837        0.8357
+Hybrid gabungan optimal (CNN S3 + BiLSTM S3)     1        0.8238        0.8161  0.7786        0.8324
+Hybrid gabungan optimal (CNN S3 + BiLSTM S3)     2        0.8331        0.8257  0.7897        0.8212
+Hybrid gabungan optimal (CNN S3 + BiLSTM S3)     3        0.8417        0.8335  0.7966        0.8255
+Hybrid gabungan optimal (CNN S3 + BiLSTM S3)     4        0.8285        0.8194  0.7789        0.8362

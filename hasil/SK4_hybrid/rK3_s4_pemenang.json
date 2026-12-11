@@ -1,0 +1,23 @@
+{
+  "arsitektur": "gab_optimal",
+  "cnn": {
+    "arsitektur": "paper_cnn",
+    "ngram": "unigram-bigram",
+    "korpus": "x",
+    "topn": 20,
+    "ocr": false,
+    "metode": "tfidf",
+    "emb": "glove",
+    "bobot": true
+  },
+  "bil": {
+    "arsitektur": "paper_bilstm1",
+    "ngram": "unigram-trigram",
+    "korpus": "gabungan",
+    "topn": 0,
+    "ocr": false,
+    "metode": "tambah",
+    "emb": "glove"
+  },
+  "nama": "Hybrid gabungan optimal (CNN S3 + BiLSTM S3)"
+}

@@ -1,0 +1,4 @@
+{
+  "model": "Late: Teks + VGG16",
+  "teks_ocr": false
+}

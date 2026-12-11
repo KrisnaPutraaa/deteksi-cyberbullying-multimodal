@@ -1,0 +1,421 @@
+R3 RK3_S3_PAPER_CNN — rK3 S3 EKSPANSI — CNN (unigram-bigram)
+==============================================================================================================
+Rata-rata 5 fold (uji) ; sd = simpangan baku antar fold ; pemenang = Macro-F1 VALIDASI tertinggi
+                 ekspansi  val_macro_f1  uji_accuracy  sd_accuracy  uji_precision  uji_recall  uji_f1  uji_macro_f1  sd_macro_f1  uji_roc_auc
+           tanpa ekspansi        0.8119        0.8179       0.0087         0.7677      0.7777  0.7725        0.8103       0.0083       0.8805
+        x Top-5 (rujukan)        0.8138        0.8201       0.0078         0.7760      0.7701  0.7729        0.8119       0.0076       0.8789
+       x Top-10 (rujukan)        0.8088        0.8172       0.0062         0.7691      0.7723  0.7705        0.8092       0.0061       0.8789
+       x Top-15 (rujukan)        0.8130        0.8150       0.0057         0.7680      0.7680  0.7674        0.8068       0.0049       0.8795
+       x Top-20 (rujukan)        0.8139        0.8170       0.0082         0.7749      0.7617  0.7678        0.8083       0.0083       0.8787
+   berita Top-5 (rujukan)        0.7984        0.8081       0.0072         0.7552      0.7659  0.7604        0.8001       0.0068       0.8719
+  berita Top-10 (rujukan)        0.7938        0.8018       0.0060         0.7464      0.7623  0.7535        0.7937       0.0041       0.8684
+  berita Top-15 (rujukan)        0.7876        0.7970       0.0046         0.7386      0.7609  0.7486        0.7890       0.0028       0.8658
+  berita Top-20 (rujukan)        0.7917        0.7964       0.0059         0.7399      0.7589  0.7474        0.7882       0.0035       0.8660
+ gabungan Top-5 (rujukan)        0.8051        0.8122       0.0062         0.7566      0.7780  0.7671        0.8049       0.0060       0.8763
+gabungan Top-10 (rujukan)        0.8071        0.8122       0.0046         0.7610      0.7702  0.7651        0.8043       0.0053       0.8754
+gabungan Top-15 (rujukan)        0.8041        0.8100       0.0080         0.7525      0.7796  0.7654        0.8028       0.0067       0.8751
+gabungan Top-20 (rujukan)        0.8031        0.8092       0.0116         0.7514      0.7806  0.7650        0.8021       0.0098       0.8743
+          x Top-5 (bobot)        0.8153        0.8225       0.0056         0.7826      0.7674  0.7747        0.8141       0.0046       0.8807
+         x Top-10 (bobot)        0.8164        0.8204       0.0064         0.7741      0.7748  0.7743        0.8126       0.0061       0.8818
+         x Top-15 (bobot)        0.8156        0.8192       0.0049         0.7734      0.7726  0.7724        0.8111       0.0048       0.8820
+         x Top-20 (bobot)        0.8165        0.8213       0.0065         0.7748      0.7776  0.7757        0.8135       0.0059       0.8826
+     berita Top-5 (bobot)        0.8068        0.8141       0.0088         0.7664      0.7668  0.7663        0.8059       0.0082       0.8773
+    berita Top-10 (bobot)        0.8044        0.8107       0.0073         0.7591      0.7680  0.7633        0.8028       0.0071       0.8749
+    berita Top-15 (bobot)        0.8002        0.8055       0.0075         0.7508      0.7675  0.7582        0.7976       0.0061       0.8727
+    berita Top-20 (bobot)        0.7995        0.8046       0.0062         0.7469      0.7719  0.7584        0.7970       0.0043       0.8718
+   gabungan Top-5 (bobot)        0.8085        0.8158       0.0056         0.7593      0.7857  0.7722        0.8088       0.0057       0.8791
+  gabungan Top-10 (bobot)        0.8079        0.8156       0.0059         0.7649      0.7747  0.7695        0.8078       0.0058       0.8778
+  gabungan Top-15 (bobot)        0.8076        0.8144       0.0078         0.7625      0.7757  0.7686        0.8068       0.0068       0.8765
+  gabungan Top-20 (bobot)        0.8067        0.8108       0.0085         0.7551      0.7779  0.7657        0.8034       0.0071       0.8768
+PEMENANG (validasi): x Top-20 (bobot)
+
+Per fold:
+                                                 model  fold  uji_accuracy  uji_macro_f1  uji_f1  val_macro_f1
+                       paper_cnn|unigram-bigram|-|top0     0        0.8221        0.8135  0.7736        0.8188
+                       paper_cnn|unigram-bigram|-|top0     1        0.8129        0.8052  0.7666        0.8182
+                       paper_cnn|unigram-bigram|-|top0     2        0.8146        0.8075  0.7704        0.7965
+                       paper_cnn|unigram-bigram|-|top0     3        0.8309        0.8232  0.7864        0.8110
+                       paper_cnn|unigram-bigram|-|top0     4        0.8090        0.8022  0.7657        0.8149
+              paper_cnn|unigram-bigram|x|top5|eksTFIDF     0        0.8246        0.8152  0.7735        0.8163
+              paper_cnn|unigram-bigram|x|top5|eksTFIDF     1        0.8157        0.8084  0.7711        0.8149
+              paper_cnn|unigram-bigram|x|top5|eksTFIDF     2        0.8209        0.8118  0.7703        0.8041
+              paper_cnn|unigram-bigram|x|top5|eksTFIDF     3        0.8297        0.8222  0.7859        0.8098
+              paper_cnn|unigram-bigram|x|top5|eksTFIDF     4        0.8094        0.8019  0.7635        0.8238
+             paper_cnn|unigram-bigram|x|top10|eksTFIDF     0        0.8215        0.8118  0.7690        0.8151
+             paper_cnn|unigram-bigram|x|top10|eksTFIDF     1        0.8082        0.8012  0.7641        0.8126
+             paper_cnn|unigram-bigram|x|top10|eksTFIDF     2        0.8180        0.8097  0.7700        0.8042
+             paper_cnn|unigram-bigram|x|top10|eksTFIDF     3        0.8238        0.8175  0.7836        0.7960
+             paper_cnn|unigram-bigram|x|top10|eksTFIDF     4        0.8143        0.8060  0.7658        0.8160
+             paper_cnn|unigram-bigram|x|top15|eksTFIDF     0        0.8160        0.8060  0.7619        0.8198
+             paper_cnn|unigram-bigram|x|top15|eksTFIDF     1        0.8051        0.7994  0.7655        0.8167
+             paper_cnn|unigram-bigram|x|top15|eksTFIDF     2        0.8190        0.8087  0.7645        0.8024
+             paper_cnn|unigram-bigram|x|top15|eksTFIDF     3        0.8187        0.8128  0.7795        0.8062
+             paper_cnn|unigram-bigram|x|top15|eksTFIDF     4        0.8164        0.8073  0.7655        0.8200
+             paper_cnn|unigram-bigram|x|top20|eksTFIDF     0        0.8166        0.8058  0.7599        0.8249
+             paper_cnn|unigram-bigram|x|top20|eksTFIDF     1        0.8069        0.8005  0.7646        0.8152
+             paper_cnn|unigram-bigram|x|top20|eksTFIDF     2        0.8216        0.8115  0.7678        0.8032
+             paper_cnn|unigram-bigram|x|top20|eksTFIDF     3        0.8279        0.8212  0.7864        0.8065
+             paper_cnn|unigram-bigram|x|top20|eksTFIDF     4        0.8118        0.8027  0.7604        0.8199
+         paper_cnn|unigram-bigram|berita|top5|eksTFIDF     0        0.8088        0.7991  0.7551        0.8033
+         paper_cnn|unigram-bigram|berita|top5|eksTFIDF     1        0.8073        0.7995  0.7600        0.7973
+         paper_cnn|unigram-bigram|berita|top5|eksTFIDF     2        0.8086        0.8004  0.7599        0.7925
+         paper_cnn|unigram-bigram|berita|top5|eksTFIDF     3        0.8180        0.8103  0.7721        0.7958
+         paper_cnn|unigram-bigram|berita|top5|eksTFIDF     4        0.7978        0.7913  0.7546        0.8033
+        paper_cnn|unigram-bigram|berita|top10|eksTFIDF     0        0.8061        0.7965  0.7523        0.7965
+        paper_cnn|unigram-bigram|berita|top10|eksTFIDF     1        0.7959        0.7901  0.7554        0.8036
+        paper_cnn|unigram-bigram|berita|top10|eksTFIDF     2        0.8098        0.7983  0.7501        0.7900
+        paper_cnn|unigram-bigram|berita|top10|eksTFIDF     3        0.8005        0.7950  0.7613        0.7832
+        paper_cnn|unigram-bigram|berita|top10|eksTFIDF     4        0.7966        0.7888  0.7482        0.7955
+        paper_cnn|unigram-bigram|berita|top15|eksTFIDF     0        0.8002        0.7908  0.7466        0.7894
+        paper_cnn|unigram-bigram|berita|top15|eksTFIDF     1        0.7935        0.7881  0.7542        0.7901
+        paper_cnn|unigram-bigram|berita|top15|eksTFIDF     2        0.8035        0.7913  0.7409        0.7788
+        paper_cnn|unigram-bigram|berita|top15|eksTFIDF     3        0.7952        0.7904  0.7585        0.7779
+        paper_cnn|unigram-bigram|berita|top15|eksTFIDF     4        0.7927        0.7845  0.7425        0.8020
+        paper_cnn|unigram-bigram|berita|top20|eksTFIDF     0        0.7953        0.7890  0.7526        0.7930
+        paper_cnn|unigram-bigram|berita|top20|eksTFIDF     1        0.7875        0.7824  0.7488        0.7946
+        paper_cnn|unigram-bigram|berita|top20|eksTFIDF     2        0.8039        0.7891  0.7332        0.7789
+        paper_cnn|unigram-bigram|berita|top20|eksTFIDF     3        0.7971        0.7918  0.7585        0.7872
+        paper_cnn|unigram-bigram|berita|top20|eksTFIDF     4        0.7984        0.7888  0.7437        0.8047
+       paper_cnn|unigram-bigram|gabungan|top5|eksTFIDF     0        0.8119        0.8040  0.7649        0.8108
+       paper_cnn|unigram-bigram|gabungan|top5|eksTFIDF     1        0.8089        0.8021  0.7656        0.8066
+       paper_cnn|unigram-bigram|gabungan|top5|eksTFIDF     2        0.8191        0.8114  0.7734        0.7992
+       paper_cnn|unigram-bigram|gabungan|top5|eksTFIDF     3        0.8173        0.8101  0.7733        0.8007
+       paper_cnn|unigram-bigram|gabungan|top5|eksTFIDF     4        0.8039        0.7967  0.7584        0.8085
+      paper_cnn|unigram-bigram|gabungan|top10|eksTFIDF     0        0.8152        0.8065  0.7656        0.8166
+      paper_cnn|unigram-bigram|gabungan|top10|eksTFIDF     1        0.8085        0.8022  0.7668        0.8083
+      paper_cnn|unigram-bigram|gabungan|top10|eksTFIDF     2        0.8169        0.8079  0.7663        0.8000
+      paper_cnn|unigram-bigram|gabungan|top10|eksTFIDF     3        0.8142        0.8088  0.7766        0.7987
+      paper_cnn|unigram-bigram|gabungan|top10|eksTFIDF     4        0.8062        0.7960  0.7503        0.8118
+      paper_cnn|unigram-bigram|gabungan|top15|eksTFIDF     0        0.8158        0.8070  0.7660        0.8172
+      paper_cnn|unigram-bigram|gabungan|top15|eksTFIDF     1        0.8036        0.7978  0.7635        0.8007
+      paper_cnn|unigram-bigram|gabungan|top15|eksTFIDF     2        0.8201        0.8110  0.7694        0.8022
+      paper_cnn|unigram-bigram|gabungan|top15|eksTFIDF     3        0.8094        0.8036  0.7698        0.7909
+      paper_cnn|unigram-bigram|gabungan|top15|eksTFIDF     4        0.8010        0.7946  0.7584        0.8092
+      paper_cnn|unigram-bigram|gabungan|top20|eksTFIDF     0        0.8061        0.7991  0.7616        0.8071
+      paper_cnn|unigram-bigram|gabungan|top20|eksTFIDF     1        0.7936        0.7895  0.7601        0.8014
+      paper_cnn|unigram-bigram|gabungan|top20|eksTFIDF     2        0.8239        0.8147  0.7733        0.8008
+      paper_cnn|unigram-bigram|gabungan|top20|eksTFIDF     3        0.8166        0.8089  0.7703        0.7946
+      paper_cnn|unigram-bigram|gabungan|top20|eksTFIDF     4        0.8059        0.7985  0.7599        0.8118
+        paper_cnn|unigram-bigram|x|top5|eksTFIDF|bobot     0        0.8271        0.8180  0.7774        0.8175
+        paper_cnn|unigram-bigram|x|top5|eksTFIDF|bobot     1        0.8189        0.8110  0.7723        0.8174
+        paper_cnn|unigram-bigram|x|top5|eksTFIDF|bobot     2        0.8190        0.8113  0.7734        0.8078
+        paper_cnn|unigram-bigram|x|top5|eksTFIDF|bobot     3        0.8299        0.8201  0.7780        0.8054
+        paper_cnn|unigram-bigram|x|top5|eksTFIDF|bobot     4        0.8176        0.8101  0.7722        0.8281
+       paper_cnn|unigram-bigram|x|top10|eksTFIDF|bobot     0        0.8209        0.8121  0.7713        0.8218
+       paper_cnn|unigram-bigram|x|top10|eksTFIDF|bobot     1        0.8113        0.8052  0.7706        0.8140
+       paper_cnn|unigram-bigram|x|top10|eksTFIDF|bobot     2        0.8254        0.8171  0.7781        0.8097
+       paper_cnn|unigram-bigram|x|top10|eksTFIDF|bobot     3        0.8273        0.8200  0.7838        0.8082
+       paper_cnn|unigram-bigram|x|top10|eksTFIDF|bobot     4        0.8173        0.8085  0.7676        0.8285
+       paper_cnn|unigram-bigram|x|top15|eksTFIDF|bobot     0        0.8201        0.8094  0.7644        0.8211
+       paper_cnn|unigram-bigram|x|top15|eksTFIDF|bobot     1        0.8108        0.8043  0.7684        0.8168
+       paper_cnn|unigram-bigram|x|top15|eksTFIDF|bobot     2        0.8239        0.8157  0.7769        0.8088
+       paper_cnn|unigram-bigram|x|top15|eksTFIDF|bobot     3        0.8211        0.8157  0.7843        0.8058
+       paper_cnn|unigram-bigram|x|top15|eksTFIDF|bobot     4        0.8198        0.8103  0.7679        0.8258
+       paper_cnn|unigram-bigram|x|top20|eksTFIDF|bobot     0        0.8210        0.8114  0.7688        0.8258
+       paper_cnn|unigram-bigram|x|top20|eksTFIDF|bobot     1        0.8110        0.8046  0.7694        0.8144
+       paper_cnn|unigram-bigram|x|top20|eksTFIDF|bobot     2        0.8286        0.8190  0.7774        0.8058
+       paper_cnn|unigram-bigram|x|top20|eksTFIDF|bobot     3        0.8235        0.8182  0.7870        0.8084
+       paper_cnn|unigram-bigram|x|top20|eksTFIDF|bobot     4        0.8224        0.8144  0.7759        0.8278
+   paper_cnn|unigram-bigram|berita|top5|eksTFIDF|bobot     0        0.8146        0.8048  0.7611        0.8160
+   paper_cnn|unigram-bigram|berita|top5|eksTFIDF|bobot     1        0.8112        0.8033  0.7640        0.8107
+   paper_cnn|unigram-bigram|berita|top5|eksTFIDF|bobot     2        0.8112        0.8037  0.7654        0.7972
+   paper_cnn|unigram-bigram|berita|top5|eksTFIDF|bobot     3        0.8285        0.8198  0.7802        0.7988
+   paper_cnn|unigram-bigram|berita|top5|eksTFIDF|bobot     4        0.8048        0.7980  0.7610        0.8111
+  paper_cnn|unigram-bigram|berita|top10|eksTFIDF|bobot     0        0.8088        0.8003  0.7591        0.8035
+  paper_cnn|unigram-bigram|berita|top10|eksTFIDF|bobot     1        0.8034        0.7961  0.7574        0.8091
+  paper_cnn|unigram-bigram|berita|top10|eksTFIDF|bobot     2        0.8174        0.8078  0.7649        0.7920
+  paper_cnn|unigram-bigram|berita|top10|eksTFIDF|bobot     3        0.8194        0.8126  0.7768        0.8050
+  paper_cnn|unigram-bigram|berita|top10|eksTFIDF|bobot     4        0.8047        0.7973  0.7584        0.8122
+  paper_cnn|unigram-bigram|berita|top15|eksTFIDF|bobot     0        0.8080        0.8001  0.7604        0.8036
+  paper_cnn|unigram-bigram|berita|top15|eksTFIDF|bobot     1        0.7936        0.7886  0.7560        0.7995
+  paper_cnn|unigram-bigram|berita|top15|eksTFIDF|bobot     2        0.8135        0.8020  0.7543        0.7915
+  paper_cnn|unigram-bigram|berita|top15|eksTFIDF|bobot     3        0.8088        0.8030  0.7691        0.7989
+  paper_cnn|unigram-bigram|berita|top15|eksTFIDF|bobot     4        0.8035        0.7944  0.7510        0.8077
+  paper_cnn|unigram-bigram|berita|top20|eksTFIDF|bobot     0        0.8065        0.7979  0.7564        0.8068
+  paper_cnn|unigram-bigram|berita|top20|eksTFIDF|bobot     1        0.7958        0.7911  0.7598        0.7945
+  paper_cnn|unigram-bigram|berita|top20|eksTFIDF|bobot     2        0.8129        0.8031  0.7590        0.7909
+  paper_cnn|unigram-bigram|berita|top20|eksTFIDF|bobot     3        0.8027        0.7976  0.7656        0.7930
+  paper_cnn|unigram-bigram|berita|top20|eksTFIDF|bobot     4        0.8050        0.7954  0.7510        0.8123
+ paper_cnn|unigram-bigram|gabungan|top5|eksTFIDF|bobot     0        0.8152        0.8077  0.7698        0.8172
+ paper_cnn|unigram-bigram|gabungan|top5|eksTFIDF|bobot     1        0.8115        0.8047  0.7683        0.8053
+ paper_cnn|unigram-bigram|gabungan|top5|eksTFIDF|bobot     2        0.8212        0.8138  0.7767        0.8036
+ paper_cnn|unigram-bigram|gabungan|top5|eksTFIDF|bobot     3        0.8218        0.8155  0.7816        0.8045
+ paper_cnn|unigram-bigram|gabungan|top5|eksTFIDF|bobot     4        0.8093        0.8022  0.7649        0.8118
+paper_cnn|unigram-bigram|gabungan|top10|eksTFIDF|bobot     0        0.8193        0.8115  0.7731        0.8097
+paper_cnn|unigram-bigram|gabungan|top10|eksTFIDF|bobot     1        0.8075        0.8014  0.7667        0.8045
+paper_cnn|unigram-bigram|gabungan|top10|eksTFIDF|bobot     2        0.8202        0.8114  0.7705        0.8018
+paper_cnn|unigram-bigram|gabungan|top10|eksTFIDF|bobot     3        0.8196        0.8133  0.7791        0.8080
+paper_cnn|unigram-bigram|gabungan|top10|eksTFIDF|bobot     4        0.8111        0.8016  0.7580        0.8155
+paper_cnn|unigram-bigram|gabungan|top15|eksTFIDF|bobot     0        0.8154        0.8072  0.7673        0.8117
+paper_cnn|unigram-bigram|gabungan|top15|eksTFIDF|bobot     1        0.8029        0.7976  0.7650        0.8019
+paper_cnn|unigram-bigram|gabungan|top15|eksTFIDF|bobot     2        0.8239        0.8147  0.7735        0.8062
+paper_cnn|unigram-bigram|gabungan|top15|eksTFIDF|bobot     3        0.8180        0.8114  0.7762        0.8016
+paper_cnn|unigram-bigram|gabungan|top15|eksTFIDF|bobot     4        0.8116        0.8028  0.7613        0.8166
+paper_cnn|unigram-bigram|gabungan|top20|eksTFIDF|bobot     0        0.8121        0.8038  0.7636        0.8107
+paper_cnn|unigram-bigram|gabungan|top20|eksTFIDF|bobot     1        0.7974        0.7932  0.7638        0.8035
+paper_cnn|unigram-bigram|gabungan|top20|eksTFIDF|bobot     2        0.8192        0.8108  0.7708        0.8055
+paper_cnn|unigram-bigram|gabungan|top20|eksTFIDF|bobot     3        0.8164        0.8092  0.7722        0.7995
+paper_cnn|unigram-bigram|gabungan|top20|eksTFIDF|bobot     4        0.8088        0.8001  0.7583        0.8142
+
+McNemar tiap varian vs TANPA ekspansi (koreksi Holm, 24 uji):
+                      perbandingan  selisih_poin fold    b    c            p       p_holm
+        x Top-5 (rujukan) vs tanpa          0.22  4/5 2404 2310 1.755614e-01 8.339166e-01
+       x Top-10 (rujukan) vs tanpa         -0.07  2/5 2425 2457 6.572836e-01 1.000000e+00
+       x Top-15 (rujukan) vs tanpa         -0.29  2/5 2440 2565 7.963477e-02 6.370782e-01
+       x Top-20 (rujukan) vs tanpa         -0.09  2/5 2457 2497 5.795162e-01 1.000000e+00
+   berita Top-5 (rujukan) vs tanpa         -0.98  0/5 2295 2724 1.494689e-09 2.839909e-08
+  berita Top-10 (rujukan) vs tanpa         -1.61  0/5 2405 3108 2.871556e-21 6.317423e-20
+  berita Top-15 (rujukan) vs tanpa         -2.09  0/5 2537 3448 4.639434e-32 1.067070e-30
+  berita Top-20 (rujukan) vs tanpa         -2.14  0/5 2635 3571 1.314323e-32 3.154375e-31
+ gabungan Top-5 (rujukan) vs tanpa         -0.57  1/5 2317 2565 4.065966e-04 5.692352e-03
+gabungan Top-10 (rujukan) vs tanpa         -0.57  1/5 2464 2712 5.951779e-04 7.737313e-03
+gabungan Top-15 (rujukan) vs tanpa         -0.79  1/5 2499 2845 2.347365e-06 3.990521e-05
+gabungan Top-20 (rujukan) vs tanpa         -0.87  1/5 2566 2944 3.759284e-07 6.766712e-06
+          x Top-5 (bobot) vs tanpa          0.46  4/5 2100 1899 1.560093e-03 1.872111e-02
+         x Top-10 (bobot) vs tanpa          0.25  2/5 2202 2091 9.316947e-02 6.521863e-01
+         x Top-15 (bobot) vs tanpa          0.13  2/5 2268 2213 4.198485e-01 1.000000e+00
+         x Top-20 (bobot) vs tanpa          0.34  2/5 2288 2139 2.611247e-02 2.611247e-01
+     berita Top-5 (bobot) vs tanpa         -0.38  0/5 1884 2051 8.130158e-03 8.943174e-02
+    berita Top-10 (bobot) vs tanpa         -0.72  1/5 2071 2384 2.921275e-06 4.674039e-05
+    berita Top-15 (bobot) vs tanpa         -1.24  0/5 2148 2690 6.919545e-15 1.383909e-13
+    berita Top-20 (bobot) vs tanpa         -1.33  0/5 2224 2806 2.382822e-16 5.003925e-15
+   gabungan Top-5 (bobot) vs tanpa         -0.21  2/5 2099 2191 1.647177e-01 8.339166e-01
+  gabungan Top-10 (bobot) vs tanpa         -0.23  2/5 2279 2381 1.389861e-01 8.339166e-01
+  gabungan Top-15 (bobot) vs tanpa         -0.35  2/5 2352 2506 2.814308e-02 2.611247e-01
+  gabungan Top-20 (bobot) vs tanpa         -0.71  1/5 2329 2639 1.158192e-05 1.737288e-04
+
+Bobot terbaik vs rujukan terbaik (dipilih dari validasi, tanpa koreksi):
+                          perbandingan  selisih_poin fold    b    c        p
+x Top-20 (bobot) vs x Top-20 (rujukan)          0.43  4/5 1322 1133 0.000147
+
+R3 RK3_S3_PAPER_BILSTM1 — rK3 S3 EKSPANSI — BiLSTM (input 1 langkah) (unigram-trigram) + Top-1
+==============================================================================================================
+Rata-rata 5 fold (uji) ; sd = simpangan baku antar fold ; pemenang = Macro-F1 VALIDASI tertinggi
+                 ekspansi  val_macro_f1  uji_accuracy  sd_accuracy  uji_precision  uji_recall  uji_f1  uji_macro_f1  sd_macro_f1  uji_roc_auc
+           tanpa ekspansi        0.8273        0.8311       0.0065         0.7886      0.7859  0.7872        0.8236       0.0063       0.8922
+        x Top-5 (rujukan)        0.8239        0.8273       0.0045         0.7805      0.7872  0.7838        0.8200       0.0041       0.8900
+       x Top-10 (rujukan)        0.8237        0.8281       0.0066         0.7781      0.7941  0.7860        0.8211       0.0062       0.8902
+       x Top-15 (rujukan)        0.8215        0.8261       0.0083         0.7754      0.7927  0.7838        0.8191       0.0077       0.8902
+       x Top-20 (rujukan)        0.8219        0.8259       0.0055         0.7755      0.7915  0.7833        0.8188       0.0049       0.8895
+   berita Top-5 (rujukan)        0.8139        0.8239       0.0055         0.7781      0.7796  0.7788        0.8163       0.0051       0.8862
+  berita Top-10 (rujukan)        0.8156        0.8210       0.0062         0.7745      0.7759  0.7751        0.8132       0.0058       0.8844
+  berita Top-15 (rujukan)        0.8114        0.8180       0.0050         0.7716      0.7706  0.7710        0.8100       0.0042       0.8826
+  berita Top-20 (rujukan)        0.8130        0.8172       0.0071         0.7691      0.7741  0.7710        0.8094       0.0054       0.8824
+ gabungan Top-5 (rujukan)        0.8178        0.8259       0.0061         0.7788      0.7852  0.7819        0.8185       0.0056       0.8886
+gabungan Top-10 (rujukan)        0.8172        0.8249       0.0075         0.7756      0.7879  0.7816        0.8177       0.0067       0.8877
+gabungan Top-15 (rujukan)        0.8141        0.8222       0.0083         0.7717      0.7855  0.7784        0.8149       0.0077       0.8864
+gabungan Top-20 (rujukan)        0.8152        0.8218       0.0093         0.7722      0.7839  0.7777        0.8144       0.0082       0.8852
+          x Top-5 (bobot)        0.8260        0.8295       0.0041         0.7841      0.7882  0.7861        0.8222       0.0038       0.8910
+         x Top-10 (bobot)        0.8239        0.8292       0.0063         0.7804      0.7941  0.7871        0.8222       0.0060       0.8910
+         x Top-15 (bobot)        0.8232        0.8276       0.0064         0.7773      0.7941  0.7855        0.8207       0.0060       0.8912
+         x Top-20 (bobot)        0.8222        0.8262       0.0065         0.7747      0.7944  0.7842        0.8193       0.0058       0.8908
+     berita Top-5 (bobot)        0.8172        0.8268       0.0058         0.7819      0.7829  0.7823        0.8192       0.0055       0.8885
+    berita Top-10 (bobot)        0.8178        0.8235       0.0078         0.7757      0.7826  0.7790        0.8160       0.0074       0.8870
+    berita Top-15 (bobot)        0.8153        0.8222       0.0068         0.7767      0.7769  0.7766        0.8145       0.0061       0.8859
+    berita Top-20 (bobot)        0.8139        0.8202       0.0083         0.7725      0.7785  0.7750        0.8126       0.0068       0.8855
+   gabungan Top-5 (bobot)        0.8221        0.8285       0.0068         0.7832      0.7865  0.7848        0.8211       0.0064       0.8902
+  gabungan Top-10 (bobot)        0.8183        0.8266       0.0066         0.7773      0.7908  0.7839        0.8195       0.0059       0.8892
+  gabungan Top-15 (bobot)        0.8190        0.8252       0.0087         0.7758      0.7893  0.7823        0.8181       0.0078       0.8885
+  gabungan Top-20 (bobot)        0.8166        0.8238       0.0094         0.7729      0.7901  0.7810        0.8167       0.0083       0.8870
+        x Top-1 (rujukan)        0.8211        0.8270       0.0051         0.7814      0.7845  0.7829        0.8196       0.0048       0.8885
+   berita Top-1 (rujukan)        0.8193        0.8252       0.0054         0.7789      0.7828  0.7808        0.8177       0.0051       0.8874
+ gabungan Top-1 (rujukan)        0.8211        0.8270       0.0079         0.7822      0.7831  0.7826        0.8194       0.0077       0.8888
+          x Top-1 (bobot)        0.8245        0.8286       0.0053         0.7834      0.7865  0.7849        0.8212       0.0050       0.8905
+     berita Top-1 (bobot)        0.8228        0.8281       0.0073         0.7840      0.7838  0.7838        0.8206       0.0070       0.8899
+   gabungan Top-1 (bobot)        0.8242        0.8287       0.0081         0.7859      0.7824  0.7841        0.8211       0.0080       0.8906
+PEMENANG (validasi): tanpa ekspansi
+
+Per fold:
+                                                      model  fold  uji_accuracy  uji_macro_f1  uji_f1  val_macro_f1
+                       paper_bilstm1|unigram-trigram|-|top0     0        0.8315        0.8235  0.7861        0.8301
+                       paper_bilstm1|unigram-trigram|-|top0     1        0.8231        0.8166  0.7819        0.8316
+                       paper_bilstm1|unigram-trigram|-|top0     2        0.8346        0.8266  0.7895        0.8209
+                       paper_bilstm1|unigram-trigram|-|top0     3        0.8396        0.8323  0.7972        0.8222
+                       paper_bilstm1|unigram-trigram|-|top0     4        0.8267        0.8189  0.7813        0.8318
+              paper_bilstm1|unigram-trigram|x|top5|eksTFIDF     0        0.8261        0.8184  0.7809        0.8250
+              paper_bilstm1|unigram-trigram|x|top5|eksTFIDF     1        0.8211        0.8148  0.7809        0.8291
+              paper_bilstm1|unigram-trigram|x|top5|eksTFIDF     2        0.8292        0.8214  0.7842        0.8186
+              paper_bilstm1|unigram-trigram|x|top5|eksTFIDF     3        0.8334        0.8260  0.7901        0.8188
+              paper_bilstm1|unigram-trigram|x|top5|eksTFIDF     4        0.8270        0.8196  0.7829        0.8278
+             paper_bilstm1|unigram-trigram|x|top10|eksTFIDF     0        0.8240        0.8166  0.7799        0.8299
+             paper_bilstm1|unigram-trigram|x|top10|eksTFIDF     1        0.8191        0.8132  0.7801        0.8243
+             paper_bilstm1|unigram-trigram|x|top10|eksTFIDF     2        0.8326        0.8254  0.7897        0.8227
+             paper_bilstm1|unigram-trigram|x|top10|eksTFIDF     3        0.8356        0.8285  0.7937        0.8150
+             paper_bilstm1|unigram-trigram|x|top10|eksTFIDF     4        0.8289        0.8219  0.7866        0.8266
+             paper_bilstm1|unigram-trigram|x|top15|eksTFIDF     0        0.8232        0.8160  0.7796        0.8254
+             paper_bilstm1|unigram-trigram|x|top15|eksTFIDF     1        0.8134        0.8075  0.7738        0.8298
+             paper_bilstm1|unigram-trigram|x|top15|eksTFIDF     2        0.8300        0.8227  0.7868        0.8192
+             paper_bilstm1|unigram-trigram|x|top15|eksTFIDF     3        0.8351        0.8274  0.7910        0.8114
+             paper_bilstm1|unigram-trigram|x|top15|eksTFIDF     4        0.8287        0.8221  0.7877        0.8218
+             paper_bilstm1|unigram-trigram|x|top20|eksTFIDF     0        0.8255        0.8177  0.7800        0.8328
+             paper_bilstm1|unigram-trigram|x|top20|eksTFIDF     1        0.8183        0.8123  0.7789        0.8250
+             paper_bilstm1|unigram-trigram|x|top20|eksTFIDF     2        0.8286        0.8215  0.7858        0.8176
+             paper_bilstm1|unigram-trigram|x|top20|eksTFIDF     3        0.8331        0.8254  0.7887        0.8102
+             paper_bilstm1|unigram-trigram|x|top20|eksTFIDF     4        0.8238        0.8173  0.7830        0.8240
+         paper_bilstm1|unigram-trigram|berita|top5|eksTFIDF     0        0.8240        0.8160  0.7777        0.8163
+         paper_bilstm1|unigram-trigram|berita|top5|eksTFIDF     1        0.8158        0.8092  0.7737        0.8210
+         paper_bilstm1|unigram-trigram|berita|top5|eksTFIDF     2        0.8241        0.8159  0.7770        0.8070
+         paper_bilstm1|unigram-trigram|berita|top5|eksTFIDF     3        0.8314        0.8234  0.7860        0.8064
+         paper_bilstm1|unigram-trigram|berita|top5|eksTFIDF     4        0.8244        0.8168  0.7796        0.8189
+        paper_bilstm1|unigram-trigram|berita|top10|eksTFIDF     0        0.8212        0.8126  0.7727        0.8134
+        paper_bilstm1|unigram-trigram|berita|top10|eksTFIDF     1        0.8149        0.8080  0.7718        0.8191
+        paper_bilstm1|unigram-trigram|berita|top10|eksTFIDF     2        0.8222        0.8134  0.7729        0.8106
+        paper_bilstm1|unigram-trigram|berita|top10|eksTFIDF     3        0.8306        0.8227  0.7853        0.8107
+        paper_bilstm1|unigram-trigram|berita|top10|eksTFIDF     4        0.8160        0.8091  0.7726        0.8244
+        paper_bilstm1|unigram-trigram|berita|top15|eksTFIDF     0        0.8192        0.8104  0.7695        0.8114
+        paper_bilstm1|unigram-trigram|berita|top15|eksTFIDF     1        0.8127        0.8061  0.7703        0.8182
+        paper_bilstm1|unigram-trigram|berita|top15|eksTFIDF     2        0.8172        0.8089  0.7691        0.8051
+        paper_bilstm1|unigram-trigram|berita|top15|eksTFIDF     3        0.8258        0.8169  0.7767        0.8070
+        paper_bilstm1|unigram-trigram|berita|top15|eksTFIDF     4        0.8151        0.8075  0.7691        0.8154
+        paper_bilstm1|unigram-trigram|berita|top20|eksTFIDF     0        0.8187        0.8106  0.7714        0.8127
+        paper_bilstm1|unigram-trigram|berita|top20|eksTFIDF     1        0.8066        0.8010  0.7677        0.8159
+        paper_bilstm1|unigram-trigram|berita|top20|eksTFIDF     2        0.8186        0.8106  0.7715        0.8046
+        paper_bilstm1|unigram-trigram|berita|top20|eksTFIDF     3        0.8263        0.8161  0.7726        0.8097
+        paper_bilstm1|unigram-trigram|berita|top20|eksTFIDF     4        0.8156        0.8085  0.7717        0.8219
+       paper_bilstm1|unigram-trigram|gabungan|top5|eksTFIDF     0        0.8251        0.8174  0.7799        0.8200
+       paper_bilstm1|unigram-trigram|gabungan|top5|eksTFIDF     1        0.8166        0.8101  0.7749        0.8212
+       paper_bilstm1|unigram-trigram|gabungan|top5|eksTFIDF     2        0.8302        0.8223  0.7848        0.8137
+       paper_bilstm1|unigram-trigram|gabungan|top5|eksTFIDF     3        0.8323        0.8248  0.7886        0.8106
+       paper_bilstm1|unigram-trigram|gabungan|top5|eksTFIDF     4        0.8253        0.8180  0.7815        0.8235
+      paper_bilstm1|unigram-trigram|gabungan|top10|eksTFIDF     0        0.8269        0.8194  0.7827        0.8250
+      paper_bilstm1|unigram-trigram|gabungan|top10|eksTFIDF     1        0.8149        0.8089  0.7750        0.8165
+      paper_bilstm1|unigram-trigram|gabungan|top10|eksTFIDF     2        0.8299        0.8219  0.7842        0.8136
+      paper_bilstm1|unigram-trigram|gabungan|top10|eksTFIDF     3        0.8331        0.8254  0.7887        0.8080
+      paper_bilstm1|unigram-trigram|gabungan|top10|eksTFIDF     4        0.8196        0.8128  0.7772        0.8229
+      paper_bilstm1|unigram-trigram|gabungan|top15|eksTFIDF     0        0.8262        0.8184  0.7807        0.8187
+      paper_bilstm1|unigram-trigram|gabungan|top15|eksTFIDF     1        0.8085        0.8021  0.7665        0.8171
+      paper_bilstm1|unigram-trigram|gabungan|top15|eksTFIDF     2        0.8263        0.8186  0.7810        0.8149
+      paper_bilstm1|unigram-trigram|gabungan|top15|eksTFIDF     3        0.8293        0.8217  0.7849        0.8033
+      paper_bilstm1|unigram-trigram|gabungan|top15|eksTFIDF     4        0.8205        0.8140  0.7791        0.8163
+      paper_bilstm1|unigram-trigram|gabungan|top20|eksTFIDF     0        0.8245        0.8160  0.7766        0.8227
+      paper_bilstm1|unigram-trigram|gabungan|top20|eksTFIDF     1        0.8072        0.8016  0.7682        0.8158
+      paper_bilstm1|unigram-trigram|gabungan|top20|eksTFIDF     2        0.8286        0.8206  0.7826        0.8127
+      paper_bilstm1|unigram-trigram|gabungan|top20|eksTFIDF     3        0.8299        0.8221  0.7848        0.8040
+      paper_bilstm1|unigram-trigram|gabungan|top20|eksTFIDF     4        0.8187        0.8119  0.7763        0.8206
+        paper_bilstm1|unigram-trigram|x|top5|eksTFIDF|bobot     0        0.8270        0.8193  0.7821        0.8251
+        paper_bilstm1|unigram-trigram|x|top5|eksTFIDF|bobot     1        0.8239        0.8174  0.7829        0.8308
+        paper_bilstm1|unigram-trigram|x|top5|eksTFIDF|bobot     2        0.8331        0.8257  0.7898        0.8225
+        paper_bilstm1|unigram-trigram|x|top5|eksTFIDF|bobot     3        0.8334        0.8260  0.7900        0.8190
+        paper_bilstm1|unigram-trigram|x|top5|eksTFIDF|bobot     4        0.8300        0.8224  0.7857        0.8323
+       paper_bilstm1|unigram-trigram|x|top10|eksTFIDF|bobot     0        0.8237        0.8162  0.7790        0.8269
+       paper_bilstm1|unigram-trigram|x|top10|eksTFIDF|bobot     1        0.8220        0.8161  0.7833        0.8266
+       paper_bilstm1|unigram-trigram|x|top10|eksTFIDF|bobot     2        0.8363        0.8291  0.7942        0.8242
+       paper_bilstm1|unigram-trigram|x|top10|eksTFIDF|bobot     3        0.8340        0.8269  0.7918        0.8164
+       paper_bilstm1|unigram-trigram|x|top10|eksTFIDF|bobot     4        0.8301        0.8229  0.7871        0.8254
+       paper_bilstm1|unigram-trigram|x|top15|eksTFIDF|bobot     0        0.8264        0.8188  0.7818        0.8285
+       paper_bilstm1|unigram-trigram|x|top15|eksTFIDF|bobot     1        0.8174        0.8114  0.7776        0.8291
+       paper_bilstm1|unigram-trigram|x|top15|eksTFIDF|bobot     2        0.8327        0.8255  0.7899        0.8223
+       paper_bilstm1|unigram-trigram|x|top15|eksTFIDF|bobot     3        0.8334        0.8262  0.7909        0.8129
+       paper_bilstm1|unigram-trigram|x|top15|eksTFIDF|bobot     4        0.8279        0.8214  0.7874        0.8230
+       paper_bilstm1|unigram-trigram|x|top20|eksTFIDF|bobot     0        0.8260        0.8181  0.7804        0.8311
+       paper_bilstm1|unigram-trigram|x|top20|eksTFIDF|bobot     1        0.8163        0.8107  0.7782        0.8276
+       paper_bilstm1|unigram-trigram|x|top20|eksTFIDF|bobot     2        0.8326        0.8256  0.7907        0.8183
+       paper_bilstm1|unigram-trigram|x|top20|eksTFIDF|bobot     3        0.8315        0.8238  0.7869        0.8113
+       paper_bilstm1|unigram-trigram|x|top20|eksTFIDF|bobot     4        0.8246        0.8185  0.7851        0.8230
+   paper_bilstm1|unigram-trigram|berita|top5|eksTFIDF|bobot     0        0.8238        0.8156  0.7767        0.8209
+   paper_bilstm1|unigram-trigram|berita|top5|eksTFIDF|bobot     1        0.8190        0.8123  0.7769        0.8239
+   paper_bilstm1|unigram-trigram|berita|top5|eksTFIDF|bobot     2        0.8290        0.8211  0.7837        0.8113
+   paper_bilstm1|unigram-trigram|berita|top5|eksTFIDF|bobot     3        0.8345        0.8266  0.7896        0.8089
+   paper_bilstm1|unigram-trigram|berita|top5|eksTFIDF|bobot     4        0.8278        0.8206  0.7848        0.8210
+  paper_bilstm1|unigram-trigram|berita|top10|eksTFIDF|bobot     0        0.8221        0.8145  0.7769        0.8175
+  paper_bilstm1|unigram-trigram|berita|top10|eksTFIDF|bobot     1        0.8142        0.8075  0.7717        0.8198
+  paper_bilstm1|unigram-trigram|berita|top10|eksTFIDF|bobot     2        0.8254        0.8170  0.7777        0.8116
+  paper_bilstm1|unigram-trigram|berita|top10|eksTFIDF|bobot     3        0.8353        0.8277  0.7915        0.8141
+  paper_bilstm1|unigram-trigram|berita|top10|eksTFIDF|bobot     4        0.8204        0.8134  0.7774        0.8258
+  paper_bilstm1|unigram-trigram|berita|top15|eksTFIDF|bobot     0        0.8244        0.8151  0.7737        0.8166
+  paper_bilstm1|unigram-trigram|berita|top15|eksTFIDF|bobot     1        0.8147        0.8085  0.7741        0.8191
+  paper_bilstm1|unigram-trigram|berita|top15|eksTFIDF|bobot     2        0.8213        0.8133  0.7746        0.8072
+  paper_bilstm1|unigram-trigram|berita|top15|eksTFIDF|bobot     3        0.8326        0.8244  0.7865        0.8113
+  paper_bilstm1|unigram-trigram|berita|top15|eksTFIDF|bobot     4        0.8182        0.8109  0.7739        0.8223
+  paper_bilstm1|unigram-trigram|berita|top20|eksTFIDF|bobot     0        0.8237        0.8152  0.7757        0.8147
+  paper_bilstm1|unigram-trigram|berita|top20|eksTFIDF|bobot     1        0.8072        0.8017  0.7689        0.8175
+  paper_bilstm1|unigram-trigram|berita|top20|eksTFIDF|bobot     2        0.8235        0.8155  0.7773        0.8063
+  paper_bilstm1|unigram-trigram|berita|top20|eksTFIDF|bobot     3        0.8290        0.8196  0.7786        0.8107
+  paper_bilstm1|unigram-trigram|berita|top20|eksTFIDF|bobot     4        0.8180        0.8110  0.7746        0.8204
+ paper_bilstm1|unigram-trigram|gabungan|top5|eksTFIDF|bobot     0        0.8275        0.8198  0.7827        0.8243
+ paper_bilstm1|unigram-trigram|gabungan|top5|eksTFIDF|bobot     1        0.8181        0.8114  0.7758        0.8227
+ paper_bilstm1|unigram-trigram|gabungan|top5|eksTFIDF|bobot     2        0.8340        0.8262  0.7894        0.8188
+ paper_bilstm1|unigram-trigram|gabungan|top5|eksTFIDF|bobot     3        0.8353        0.8277  0.7916        0.8153
+ paper_bilstm1|unigram-trigram|gabungan|top5|eksTFIDF|bobot     4        0.8276        0.8204  0.7844        0.8292
+paper_bilstm1|unigram-trigram|gabungan|top10|eksTFIDF|bobot     0        0.8299        0.8226  0.7868        0.8234
+paper_bilstm1|unigram-trigram|gabungan|top10|eksTFIDF|bobot     1        0.8165        0.8105  0.7768        0.8177
+paper_bilstm1|unigram-trigram|gabungan|top10|eksTFIDF|bobot     2        0.8316        0.8237  0.7863        0.8158
+paper_bilstm1|unigram-trigram|gabungan|top10|eksTFIDF|bobot     3        0.8316        0.8242  0.7881        0.8084
+paper_bilstm1|unigram-trigram|gabungan|top10|eksTFIDF|bobot     4        0.8236        0.8168  0.7814        0.8263
+paper_bilstm1|unigram-trigram|gabungan|top15|eksTFIDF|bobot     0        0.8260        0.8180  0.7800        0.8235
+paper_bilstm1|unigram-trigram|gabungan|top15|eksTFIDF|bobot     1        0.8126        0.8069  0.7739        0.8189
+paper_bilstm1|unigram-trigram|gabungan|top15|eksTFIDF|bobot     2        0.8313        0.8233  0.7859        0.8206
+paper_bilstm1|unigram-trigram|gabungan|top15|eksTFIDF|bobot     3        0.8349        0.8271  0.7902        0.8099
+paper_bilstm1|unigram-trigram|gabungan|top15|eksTFIDF|bobot     4        0.8214        0.8152  0.7813        0.8223
+paper_bilstm1|unigram-trigram|gabungan|top20|eksTFIDF|bobot     0        0.8276        0.8195  0.7812        0.8229
+paper_bilstm1|unigram-trigram|gabungan|top20|eksTFIDF|bobot     1        0.8098        0.8042  0.7712        0.8192
+paper_bilstm1|unigram-trigram|gabungan|top20|eksTFIDF|bobot     2        0.8318        0.8237  0.7858        0.8135
+paper_bilstm1|unigram-trigram|gabungan|top20|eksTFIDF|bobot     3        0.8311        0.8235  0.7867        0.8064
+paper_bilstm1|unigram-trigram|gabungan|top20|eksTFIDF|bobot     4        0.8185        0.8129  0.7803        0.8213
+              paper_bilstm1|unigram-trigram|x|top1|eksTFIDF     0        0.8265        0.8186  0.7806        0.8247
+              paper_bilstm1|unigram-trigram|x|top1|eksTFIDF     1        0.8206        0.8137  0.7778        0.8258
+              paper_bilstm1|unigram-trigram|x|top1|eksTFIDF     2        0.8317        0.8243  0.7880        0.8159
+              paper_bilstm1|unigram-trigram|x|top1|eksTFIDF     3        0.8324        0.8247  0.7880        0.8129
+              paper_bilstm1|unigram-trigram|x|top1|eksTFIDF     4        0.8239        0.8166  0.7800        0.8261
+         paper_bilstm1|unigram-trigram|berita|top1|eksTFIDF     0        0.8247        0.8166  0.7780        0.8253
+         paper_bilstm1|unigram-trigram|berita|top1|eksTFIDF     1        0.8182        0.8113  0.7753        0.8243
+         paper_bilstm1|unigram-trigram|berita|top1|eksTFIDF     2        0.8277        0.8199  0.7825        0.8138
+         paper_bilstm1|unigram-trigram|berita|top1|eksTFIDF     3        0.8327        0.8250  0.7881        0.8113
+         paper_bilstm1|unigram-trigram|berita|top1|eksTFIDF     4        0.8229        0.8159  0.7800        0.8217
+       paper_bilstm1|unigram-trigram|gabungan|top1|eksTFIDF     0        0.8226        0.8146  0.7760        0.8242
+       paper_bilstm1|unigram-trigram|gabungan|top1|eksTFIDF     1        0.8174        0.8106  0.7746        0.8287
+       paper_bilstm1|unigram-trigram|gabungan|top1|eksTFIDF     2        0.8321        0.8243  0.7875        0.8148
+       paper_bilstm1|unigram-trigram|gabungan|top1|eksTFIDF     3        0.8374        0.8298  0.7939        0.8148
+       paper_bilstm1|unigram-trigram|gabungan|top1|eksTFIDF     4        0.8254        0.8179  0.7809        0.8228
+        paper_bilstm1|unigram-trigram|x|top1|eksTFIDF|bobot     0        0.8282        0.8201  0.7822        0.8277
+        paper_bilstm1|unigram-trigram|x|top1|eksTFIDF|bobot     1        0.8211        0.8145  0.7797        0.8268
+        paper_bilstm1|unigram-trigram|x|top1|eksTFIDF|bobot     2        0.8331        0.8254  0.7887        0.8221
+        paper_bilstm1|unigram-trigram|x|top1|eksTFIDF|bobot     3        0.8342        0.8268  0.7910        0.8158
+        paper_bilstm1|unigram-trigram|x|top1|eksTFIDF|bobot     4        0.8265        0.8192  0.7829        0.8304
+   paper_bilstm1|unigram-trigram|berita|top1|eksTFIDF|bobot     0        0.8271        0.8189  0.7805        0.8275
+   paper_bilstm1|unigram-trigram|berita|top1|eksTFIDF|bobot     1        0.8170        0.8103  0.7746        0.8278
+   paper_bilstm1|unigram-trigram|berita|top1|eksTFIDF|bobot     2        0.8330        0.8252  0.7884        0.8179
+   paper_bilstm1|unigram-trigram|berita|top1|eksTFIDF|bobot     3        0.8362        0.8285  0.7923        0.8146
+   paper_bilstm1|unigram-trigram|berita|top1|eksTFIDF|bobot     4        0.8272        0.8198  0.7834        0.8263
+ paper_bilstm1|unigram-trigram|gabungan|top1|eksTFIDF|bobot     0        0.8259        0.8176  0.7788        0.8288
+ paper_bilstm1|unigram-trigram|gabungan|top1|eksTFIDF|bobot     1        0.8174        0.8103  0.7736        0.8315
+ paper_bilstm1|unigram-trigram|gabungan|top1|eksTFIDF|bobot     2        0.8341        0.8263  0.7894        0.8174
+ paper_bilstm1|unigram-trigram|gabungan|top1|eksTFIDF|bobot     3        0.8383        0.8309  0.7955        0.8162
+ paper_bilstm1|unigram-trigram|gabungan|top1|eksTFIDF|bobot     4        0.8279        0.8203  0.7833        0.8270
+
+McNemar tiap varian vs TANPA ekspansi (koreksi Holm, 30 uji):
+                      perbandingan  selisih_poin fold    b    c            p       p_holm
+        x Top-5 (rujukan) vs tanpa         -0.37  1/5 1422 1585 3.127800e-03 2.667527e-02
+       x Top-10 (rujukan) vs tanpa         -0.30  1/5 1518 1650 1.992742e-02 1.102639e-01
+       x Top-15 (rujukan) vs tanpa         -0.50  1/5 1563 1781 1.741904e-04 2.612857e-03
+       x Top-20 (rujukan) vs tanpa         -0.52  0/5 1609 1837 1.096175e-04 1.753880e-03
+   berita Top-5 (rujukan) vs tanpa         -0.71  0/5 1451 1763 4.021149e-08 8.846527e-07
+  berita Top-10 (rujukan) vs tanpa         -1.01  0/5 1514 1956 6.560993e-14 1.771468e-12
+  berita Top-15 (rujukan) vs tanpa         -1.31  0/5 1621 2193 1.987050e-20 5.762445e-19
+  berita Top-20 (rujukan) vs tanpa         -1.39  0/5 1711 2318 1.120896e-21 3.362687e-20
+ gabungan Top-5 (rujukan) vs tanpa         -0.52  0/5 1528 1755 7.953803e-05 1.352147e-03
+gabungan Top-10 (rujukan) vs tanpa         -0.62  0/5 1645 1917 5.551629e-06 1.054809e-04
+gabungan Top-15 (rujukan) vs tanpa         -0.89  0/5 1669 2058 2.002440e-10 4.805855e-09
+gabungan Top-20 (rujukan) vs tanpa         -0.93  0/5 1770 2177 9.933303e-11 2.483326e-09
+          x Top-5 (bobot) vs tanpa         -0.16  2/5 1322 1392 1.853348e-01 2.770154e-01
+         x Top-10 (bobot) vs tanpa         -0.19  2/5 1454 1536 1.385077e-01 2.770154e-01
+         x Top-15 (bobot) vs tanpa         -0.35  1/5 1513 1666 7.011251e-03 4.907875e-02
+         x Top-20 (bobot) vs tanpa         -0.49  0/5 1559 1772 2.384246e-04 3.337945e-03
+     berita Top-5 (bobot) vs tanpa         -0.43  1/5 1313 1500 4.512963e-04 5.379834e-03
+    berita Top-10 (bobot) vs tanpa         -0.76  0/5 1391 1724 2.616408e-09 6.017738e-08
+    berita Top-15 (bobot) vs tanpa         -0.88  0/5 1506 1892 3.802549e-11 9.886626e-10
+    berita Top-20 (bobot) vs tanpa         -1.08  0/5 1570 2043 3.733784e-15 1.045460e-13
+   gabungan Top-5 (bobot) vs tanpa         -0.26  1/5 1418 1532 3.746189e-02 1.123857e-01
+  gabungan Top-10 (bobot) vs tanpa         -0.45  0/5 1535 1730 6.836024e-04 6.836024e-03
+  gabungan Top-15 (bobot) vs tanpa         -0.59  0/5 1605 1861 1.469379e-05 2.644882e-04
+  gabungan Top-20 (bobot) vs tanpa         -0.73  0/5 1718 2037 2.075403e-07 4.358346e-06
+        x Top-1 (rujukan) vs tanpa         -0.41  0/5 1164 1341 4.351120e-04 5.379834e-03
+   berita Top-1 (rujukan) vs tanpa         -0.58  0/5 1079 1334 2.274446e-07 4.548892e-06
+ gabungan Top-1 (rujukan) vs tanpa         -0.41  0/5 1182 1361 4.138334e-04 5.379834e-03
+          x Top-1 (bobot) vs tanpa         -0.25  0/5  976 1084 1.837732e-02 1.102639e-01
+     berita Top-1 (bobot) vs tanpa         -0.30  1/5  878 1008 2.963919e-03 2.667527e-02
+   gabungan Top-1 (bobot) vs tanpa         -0.24  1/5  992 1095 2.554237e-02 1.102639e-01
+
+Bobot terbaik vs rujukan terbaik (dipilih dari validasi, tanpa koreksi):
+                        perbandingan  selisih_poin fold   b   c       p
+x Top-5 (bobot) vs x Top-5 (rujukan)          0.21  4/5 608 515 0.00602

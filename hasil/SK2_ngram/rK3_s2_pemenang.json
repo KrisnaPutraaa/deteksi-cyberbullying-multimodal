@@ -1,0 +1,7 @@
+{
+  "per_model": {
+    "paper_cnn": "unigram-bigram",
+    "paper_bilstm1": "unigram-trigram"
+  },
+  "ngram_hybrid": "unigram-bigram"
+}

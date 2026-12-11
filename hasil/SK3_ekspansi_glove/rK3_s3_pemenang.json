@@ -1,0 +1,12 @@
+{
+  "paper_cnn": {
+    "korpus": "x",
+    "topn": 20,
+    "m": "b"
+  },
+  "paper_bilstm1": {
+    "korpus": "-",
+    "topn": 0,
+    "m": "r"
+  }
+}

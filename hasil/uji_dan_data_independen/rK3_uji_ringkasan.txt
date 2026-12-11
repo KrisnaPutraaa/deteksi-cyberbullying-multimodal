@@ -1,0 +1,23 @@
+rK3 UJI SIGNIFIKANSI — susunan artikel Fariz + ekspansi berbobot (McNemar eksak, gabungan 5 fold)
+==============================================================================================================
+selisih_poin = akurasi sesudah - akurasi sebelum ; fold = jumlah fold 'sesudah' lebih akurat ; b = hanya 'sesudah' benar
+teks S4 terpilih: gab_optimal[paper_cnn|unigram-bigram|x|top20|eksTFIDF|bobot][paper_bilstm1|unigram-trigram|-|top0]
+
+UTAMA (tanpa koreksi):
+                                              perbandingan  selisih_poin fold   b   c            p
+S4 -> S5 (Late: Teks + VGG16 (model akhir) vs teks Hybrid)          0.38  5/5 534 369 4.443533e-08
+
+ANTAR SKENARIO (koreksi Holm, 8 uji):
+                                                             perbandingan  selisih_poin fold    b    c            p       p_holm
+                                S1 -> S2 (CNN: unigram -> unigram-bigram)          0.23  4/5 1288 1186 4.227525e-02 2.536515e-01
+                                S2 -> S3 (CNN: tanpa -> x Top-20 (bobot))          0.34  2/5 2288 2139 2.611247e-02 1.827873e-01
+          S1 -> S2 (BiLSTM (input 1 langkah): unigram -> unigram-trigram)         -0.05  1/5  589  609 5.830647e-01 1.000000e+00
+             S2 -> S3 (BiLSTM (input 1 langkah): tanpa -> tanpa ekspansi)          0.00  0/5    0    0 1.000000e+00 1.000000e+00
+S3 -> S4.1 (BiLSTM (input 1 langkah) terbaik S3 -> Hybrid tanpa ekspansi)         -0.05  3/5  640  660 5.982347e-01 1.000000e+00
+                  S4.1 -> S4.2 (Hybrid tanpa -> dengan ekspansi terpilih)          0.18  3/5 1007  928 7.617088e-02 3.808544e-01
+      S3 -> S4.2 (BiLSTM (input 1 langkah) terbaik S3 -> Hybrid terpilih)          0.14  4/5  933  874 1.724175e-01 6.896702e-01
+                                                    Teks vs Teks+OCR (S5)          1.23  5/5 2437 1900 3.662140e-16 2.929712e-15
+
+Gambaran keseluruhan (tanpa koreksi):
+                                               perbandingan  selisih_poin fold    b    c        p
+S1 -> S5 (model akhir vs baseline BiLSTM (input 1 langkah))          0.47  5/5 1260 1056 0.000024

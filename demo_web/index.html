@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deteksi Cyberbullying Multimodal — Prototype TA</title>
+<style>
+  :root {
+    --bg: #f6f5f1; --kartu: #ffffff; --teks: #1d1f24; --redup: #5d6270; --garis: #e3e1da;
+    --aksen: #1f4e79; --cb: #b3261e; --aman: #2e6b3f; --batang: #e9e7e1;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--teks);
+    font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  .bungkus { max-width: 1040px; margin: 0 auto; padding: 32px 20px 48px; }
+  header { border-bottom: 1px solid var(--garis); padding-bottom: 18px; margin-bottom: 24px; }
+  .label-kecil { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--redup); }
+  h1 { font-size: 26px; line-height: 1.25; margin: 6px 0 8px; font-weight: 650; }
+  header p { margin: 0; color: var(--redup); max-width: 760px; }
+  .kisi { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 820px) { .kisi { grid-template-columns: 1fr; } }
+  .kartu { background: var(--kartu); border: 1px solid var(--garis); border-radius: 10px; padding: 20px; }
+  h2 { font-size: 15px; margin: 0 0 12px; font-weight: 650; }
+  label.judul { display: block; font-weight: 600; margin: 0 0 6px; font-size: 14px; }
+  textarea { width: 100%; min-height: 120px; resize: vertical; padding: 10px 12px; font: inherit;
+    border: 1px solid var(--garis); border-radius: 8px; background: #fcfcfa; }
+  textarea:focus { outline: 2px solid var(--aksen); outline-offset: -1px; }
+  .contoh { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 18px; }
+  .contoh button { font: inherit; font-size: 13px; border: 1px solid var(--garis); background: #fff;
+    border-radius: 999px; padding: 3px 10px; cursor: pointer; color: var(--redup); }
+  .contoh button:hover { border-color: var(--aksen); color: var(--aksen); }
+  .unggah { border: 1.5px dashed #c9c6bc; border-radius: 8px; padding: 14px; text-align: center;
+    color: var(--redup); cursor: pointer; position: relative; min-height: 110px;
+    display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 6px; }
+  .unggah.aktif { border-color: var(--aksen); background: #f1f5f9; }
+  .unggah img { max-width: 100%; max-height: 220px; border-radius: 6px; }
+  .unggah input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .baris-tombol { display: flex; gap: 10px; margin-top: 18px; }
+  .tombol { font: inherit; font-weight: 600; border-radius: 8px; padding: 10px 18px; cursor: pointer; border: 1px solid var(--aksen); }
+  .tombol.utama { background: var(--aksen); color: #fff; }
+  .tombol.utama:disabled { opacity: .55; cursor: wait; }
+  .tombol.kedua { background: #fff; color: var(--aksen); }
+  .status { font-size: 13px; color: var(--redup); margin-top: 10px; min-height: 20px; }
+  .hasil-kosong { color: var(--redup); }
+  .putusan { border-radius: 8px; padding: 14px 16px; margin-bottom: 16px; color: #fff; }
+  .putusan.cb { background: var(--cb); } .putusan.aman { background: var(--aman); }
+  .putusan .besar { font-size: 20px; font-weight: 700; }
+  .putusan .kecil { font-size: 13px; opacity: .92; }
+  .prob { margin: 10px 0; }
+  .prob .atas { display: flex; justify-content: space-between; font-size: 13px; }
+  .prob .atas b { font-variant-numeric: tabular-nums; }
+  .batang { height: 9px; background: var(--batang); border-radius: 5px; overflow: hidden; margin-top: 4px; position: relative; }
+  .batang i { display: block; height: 100%; background: var(--aksen); border-radius: 5px; }
+  .batang::after { content: ""; position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: #8d8a80; }
+  .rumus { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px;
+    background: #f3f2ee; border-radius: 6px; padding: 8px 10px; margin: 12px 0; overflow-x: auto; }
+  details { border-top: 1px solid var(--garis); padding-top: 10px; margin-top: 12px; }
+  summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; word-break: break-word; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; margin-top: 8px; }
+  th, td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--garis); }
+  th { color: var(--redup); font-weight: 600; }
+  td.angka, th.angka { text-align: right; font-variant-numeric: tabular-nums; }
+  .info { margin-top: 24px; }
+  .info .kisi { gap: 20px; }
+  .info p, .info li { color: var(--redup); font-size: 14px; }
+  .info ul { padding-left: 18px; margin: 6px 0; }
+  footer { margin-top: 28px; font-size: 13px; color: var(--redup); border-top: 1px solid var(--garis); padding-top: 14px; }
+</style>
+</head>
+<body>
+<div class="bungkus">
+  <header>
+    <div class="label-kecil">Prototype Tugas Akhir · S1 Informatika · Telkom University</div>
+    <h1>Deteksi Cyberbullying Multimodal pada Platform X</h1>
+    <p>Hybrid CNN-BiLSTM dengan ekspansi fitur GloVe untuk teks, VGG16 untuk gambar, dan <i>late fusion</i>.
+      Semua perhitungan berjalan di browser Anda; teks dan gambar tidak dikirim ke server.</p>
+  </header>
+
+  <div class="kisi">
+    <section class="kartu">
+      <h2>Masukan</h2>
+      <label class="judul" for="teks">Teks tweet</label>
+      <textarea id="teks" placeholder="Tulis atau tempel teks tweet berbahasa Indonesia…"></textarea>
+      <div class="contoh" id="contoh"></div>
+
+      <label class="judul">Gambar (opsional)</label>
+      <div class="unggah" id="unggah">
+        <span id="unggahTeks">Klik atau seret gambar ke sini (JPG/PNG)</span>
+        <img id="pratinjau" alt="" hidden>
+        <input type="file" id="berkas" accept="image/*">
+      </div>
+
+      <div class="baris-tombol">
+        <button class="tombol utama" id="deteksi" disabled>Memuat model…</button>
+        <button class="tombol kedua" id="bersih">Bersihkan</button>
+      </div>
+      <div class="status" id="status"></div>
+    </section>
+
+    <section class="kartu" id="hasil">
+      <h2>Hasil</h2>
+      <p class="hasil-kosong">Masukkan teks, gambar, atau keduanya, lalu tekan <b>Deteksi</b>.</p>
+    </section>
+  </div>
+
+  <section class="info">
+    <div>
+      <div class="kartu">
+        <h2>Cara kerja</h2>
+        <ul>
+          <li><b>Pra-proses teks:</b> pembersihan (URL, mention, simbol), <i>case folding</i>, normalisasi slang, penghapusan stopword (kata negasi dipertahankan), stemming Sastrawi.</li>
+          <li><b>Cabang CNN:</b> TF-IDF unigram–bigram + ekspansi GloVe Top-20 berbobot (fitur bernilai 0 diisi TF-IDF kata mirip × skor kemiripan) → Conv1D → MaxPooling.</li>
+          <li><b>Cabang BiLSTM:</b> TF-IDF unigram–trigram → BiLSTM 64 unit.</li>
+          <li><b>Gambar:</b> VGG16 ImageNet (beku) → fitur 512 → Dense 128 → sigmoid.</li>
+          <li><b>Late fusion:</b> P = w·P<sub>teks</sub> + (1−w)·P<sub>gambar</sub>, ambang 0,5.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Putu Satya Krisnaputra (1301220260) · Pembimbing: Erwin Budi Setiawan · Fakultas Informatika, Telkom University
+  </footer>
+</div>
+
+<script src="sastrawi.js"></script>
+<script src="deteksi.js"></script>
+<script src="gambar.js"></script>
+<script src="tf.min.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const CONTOH = [
+    "dasar goblok, muka kayak sampah, mending lu ga usah muncul lagi",
+    "jelek banget sih mukanya kayak monyet",
+    "selamat ya atas wisudanya, semoga sukses selalu",
+    "hari ini hujan deras banget, jangan lupa bawa payung",
+  ];
+  const fmt = v => v.toFixed(3).replace(".", ",");
+  let D = null, vgg = null, vggJanji = null, gambarRGB = null;
+
+  CONTOH.forEach(t => {
+    const b = document.createElement("button");
+    b.textContent = t.length > 34 ? t.slice(0, 32) + "…" : t;
+    b.title = t; b.onclick = () => { $("teks").value = t; };
+    $("contoh").appendChild(b);
+  });
+
+  async function muatTeks() {
+    const [cfg, buf] = await Promise.all([
+      fetch("konfigurasi.json").then(r => r.json()),
+      fetch("bobot.bin").then(r => r.arrayBuffer()),
+    ]);
+    D = new DeteksiCB.Detektor(cfg, buf, sastrawijs.Stemmer);
+  }
+
+  function muatVGG() {
+    if (!vggJanji) vggJanji = (async () => {
+      $("status").textContent = "Memuat VGG16 (±59 MB, hanya sekali)…";
+      await tf.ready();
+      const [man, buf] = await Promise.all([
+        fetch("vgg16_manifest.json").then(r => r.json()),
+        Promise.all([0, 1, 2].map(i => fetch(`vgg16_notop_${i}.bin`).then(r => r.arrayBuffer()))).then(bs => {
+          const all = new Uint8Array(bs.reduce((n, b) => n + b.byteLength, 0)); let o = 0;
+          for (const b of bs) { all.set(new Uint8Array(b), o); o += b.byteLength; } return all.buffer; }),
+      ]);
+      vgg = GambarCB.bangunVGG(tf, buf, man);
+      return vgg;
+    })().catch(e => { vggJanji = null; throw e; });
+    return vggJanji;
+  }
+
+  async function bacaGambar(file) {
+    let bmp;
+    try { bmp = await createImageBitmap(file, { colorSpaceConversion: "none", premultiplyAlpha: "none", imageOrientation: "none" }); }
+    catch (_) { bmp = await createImageBitmap(file, { colorSpaceConversion: "none", premultiplyAlpha: "none" }); }
+    const c = document.createElement("canvas"); c.width = bmp.width; c.height = bmp.height;
+    const ctx = c.getContext("2d", { willReadFrequently: true });
+    ctx.drawImage(bmp, 0, 0);
+    const d = ctx.getImageData(0, 0, c.width, c.height).data;
+    const rgb = new Uint8Array(c.width * c.height * 3);
+    for (let i = 0, j = 0; i < d.length; i += 4, j += 3) { rgb[j] = d[i]; rgb[j + 1] = d[i + 1]; rgb[j + 2] = d[i + 2]; }
+    return GambarCB.resizePIL(rgb, c.width, c.height);
+  }
+
+  async function pilihBerkas(file) {
+    if (!file || !file.type.startsWith("image/")) return;
+    $("pratinjau").src = URL.createObjectURL(file); $("pratinjau").hidden = false; $("unggahTeks").hidden = true;
+    try { gambarRGB = await bacaGambar(file); muatVGG().then(() => { $("status").textContent = ""; }).catch(() => {}); }
+    catch (e) { gambarRGB = null; $("status").textContent = "Gambar tidak bisa dibaca."; }
+  }
+  $("berkas").onchange = e => pilihBerkas(e.target.files[0]);
+  const u = $("unggah");
+  ["dragenter", "dragover"].forEach(ev => u.addEventListener(ev, e => { e.preventDefault(); u.classList.add("aktif"); }));
+  ["dragleave", "drop"].forEach(ev => u.addEventListener(ev, e => { e.preventDefault(); u.classList.remove("aktif"); }));
+  u.addEventListener("drop", e => pilihBerkas(e.dataTransfer.files[0]));
+
+  $("bersih").onclick = () => {
+    $("teks").value = ""; $("berkas").value = ""; gambarRGB = null;
+    $("pratinjau").hidden = true; $("unggahTeks").hidden = false; $("status").textContent = "";
+    $("hasil").innerHTML = '<h2>Hasil</h2><p class="hasil-kosong">Masukkan teks, gambar, atau keduanya, lalu tekan <b>Deteksi</b>.</p>';
+  };
+
+  const batang = (nama, p) => `<div class="prob"><div class="atas"><span>${nama}</span><b>${fmt(p)}</b></div>
+    <div class="batang"><i style="width:${(p * 100).toFixed(1)}%"></i></div></div>`;
+  const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  $("deteksi").onclick = async () => {
+    const teks = $("teks").value.trim();
+    if (!teks && !gambarRGB) { $("status").textContent = "Isi teks atau pilih gambar dulu."; return; }
+    $("deteksi").disabled = true; $("deteksi").textContent = "Memproses…";
+    try {
+      let rt = null, pG = null;
+      if (teks) rt = D.pTeks(teks);
+      if (gambarRGB) { const m = await muatVGG(); $("status").textContent = "Menghitung fitur gambar…";
+        await new Promise(r => setTimeout(r, 20)); pG = D.pGambarDariFitur(GambarCB.fitur(tf, m, gambarRGB)); }
+      $("status").textContent = "";
+      const pT = rt ? rt.p : null;
+      const g = D.gabung(pT, pG);
+      if (!g) { $("hasil").innerHTML = '<h2>Hasil</h2><p class="hasil-kosong">Setelah pra-proses, teks tidak menyisakan kata yang bisa dinilai (semua stopword atau simbol). Coba teks lain atau tambahkan gambar.</p>'; return; }
+      const cb = g.p >= D.ambang;
+      let h = `<h2>Hasil</h2><div class="putusan ${cb ? "cb" : "aman"}"><div class="besar">${cb ? "Cyberbullying" : "Bukan cyberbullying"}</div>
+        <div class="kecil">Probabilitas akhir ${fmt(g.p)} · ambang 0,5</div></div>`;
+      if (pT != null) h += batang("P<sub>teks</sub> (CNN-BiLSTM + GloVe)", pT);
+      if (pG != null) h += batang("P<sub>gambar</sub> (VGG16)", pG);
+      if (pT != null && pG != null) h += batang("P<sub>akhir</sub> (late fusion)", g.p);
+      if (rt && rt.bersih) {
+        h += `<details open><summary>Teks setelah pra-proses</summary><p class="mono">${esc(rt.bersih)}</p>
+          <p style="font-size:13px;color:var(--redup)">${rt.dikenal} fitur TF-IDF cabang CNN dikenali dari kosakata data latih.</p></details>`;
+        const isi = rt.diisi.slice(0, 15);
+        h += `<details><summary>Ekspansi GloVe (${rt.diisi.length} fitur terisi)</summary>` + (isi.length
+          ? `<table><tr><th>Fitur kosong</th><th>Diisi dari kata mirip</th><th class="angka">Kemiripan</th></tr>` +
+            isi.map(([a, b, s]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td><td class="angka">${fmt(s)}</td></tr>`).join("") + "</table>" +
+            (rt.diisi.length > 15 ? `<p style="font-size:13px;color:var(--redup)">Ditampilkan 15 dengan kemiripan tertinggi.</p>` : "")
+          : `<p style="font-size:13px;color:var(--redup)">Tidak ada fitur yang diisi.</p>`) + "</details>";
+      }
+      $("hasil").innerHTML = h;
+    } catch (e) {
+      console.error(e); $("status").textContent = "Terjadi kesalahan: " + e.message;
+    } finally { $("deteksi").disabled = false; $("deteksi").textContent = "Deteksi"; }
+  };
+
+  muatTeks().then(() => { $("deteksi").disabled = false; $("deteksi").textContent = "Deteksi"; })
+    .catch(e => { $("status").textContent = "Model gagal dimuat: " + e.message; });
+})();
+</script>
+</body>
+</html>
