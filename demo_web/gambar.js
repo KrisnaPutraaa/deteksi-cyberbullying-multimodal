@@ -1,8 +1,8 @@
-/* Cabang gambar: resize ala PIL (BILINEAR, sama dengan Image.resize di Python) -> preprocess_input VGG16 (caffe)
- * -> VGG16 ImageNet tanpa top, pooling avg (fitur 512). Butuh TensorFlow.js (tf). */
+/* Image branch: PIL-style resize (BILINEAR, same as Image.resize in Python) -> VGG16 preprocess_input (caffe)
+ * -> VGG16 ImageNet without top, avg pooling (512 features). Requires TensorFlow.js (tf). */
 (function (root) {
   "use strict";
-  const PB = 22; // PRECISION_BITS Pillow untuk gambar 8-bit
+  const PB = 22; // Pillow PRECISION_BITS for 8-bit images
 
   function koefisien(inSize, outSize) {
     const scale = inSize / outSize, fs = Math.max(scale, 1), support = fs, ss = 1 / fs;
@@ -29,7 +29,7 @@
   }
   const clip8 = v => (v <= 0 ? 0 : v >= 255 * 2 ** PB + 2 ** PB ? 255 : Math.floor(v / 2 ** PB));
 
-  // rgb: Uint8Array w*h*3. Hasil: Uint8Array 224*224*3 (horizontal dulu, lalu vertikal — seperti Pillow)
+  // rgb: Uint8Array w*h*3. Returns: Uint8Array 224*224*3 (horizontal first, then vertical — like Pillow)
   function resizePIL(rgb, w, h, W = 224, H = 224) {
     let src = rgb, sw = w;
     if (W !== w) {
@@ -63,7 +63,7 @@
     return src;
   }
 
-  // RGB uint8 224x224 -> Float32 BGR dikurangi rata-rata ImageNet (keras preprocess_input mode caffe)
+  // RGB uint8 224x224 -> Float32 BGR minus the ImageNet mean (keras preprocess_input, caffe mode)
   function preprocessCaffe(rgb) {
     const out = new Float32Array(224 * 224 * 3), mean = [103.939, 116.779, 123.68];
     for (let i = 0; i < 224 * 224; i++) {
@@ -76,7 +76,7 @@
 
   const BLOK = [[64, 2], [128, 2], [256, 3], [512, 3], [512, 3]];
 
-  // buf: ArrayBuffer bobot VGG16 (float32, urutan block1_conv1 kernel, bias, ...), manifest: daftar {name, shape, offset}
+  // buf: ArrayBuffer of VGG16 weights (float32, ordered block1_conv1 kernel, bias, ...), manifest: list of {name, shape, offset}
   function bangunVGG(tf, buf, manifest) {
     const m = tf.sequential();
     let first = true;

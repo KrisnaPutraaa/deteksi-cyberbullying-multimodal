@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Deteksi Cyberbullying Multimodal — Prototype TA</title>
+<title>Multimodal Cyberbullying Detection — Thesis Prototype</title>
 <style>
   :root {
     --bg: #f6f5f1; --kartu: #ffffff; --teks: #1d1f24; --redup: #5d6270; --garis: #e3e1da;
@@ -71,56 +71,56 @@
 <body>
 <div class="bungkus">
   <header>
-    <div class="label-kecil">Prototype Tugas Akhir · S1 Informatika · Telkom University</div>
-    <h1>Deteksi Cyberbullying Multimodal pada Platform X</h1>
-    <p>Hybrid CNN-BiLSTM dengan ekspansi fitur GloVe untuk teks, VGG16 untuk gambar, dan <i>late fusion</i>.
-      Semua perhitungan berjalan di browser Anda; teks dan gambar tidak dikirim ke server.</p>
+    <div class="label-kecil">Undergraduate Thesis Prototype · B.Sc. Informatics · Telkom University</div>
+    <h1>Multimodal Cyberbullying Detection on Platform X</h1>
+    <p>Hybrid CNN-BiLSTM with GloVe feature expansion for text, VGG16 for images, and <i>late fusion</i>.
+      Everything runs in your browser; text and images are never sent to a server.</p>
   </header>
 
   <div class="kisi">
     <section class="kartu">
-      <h2>Masukan</h2>
-      <label class="judul" for="teks">Teks tweet</label>
-      <textarea id="teks" placeholder="Tulis atau tempel teks tweet berbahasa Indonesia…"></textarea>
+      <h2>Input</h2>
+      <label class="judul" for="teks">Tweet text</label>
+      <textarea id="teks" placeholder="Type or paste an Indonesian-language tweet…"></textarea>
       <div class="contoh" id="contoh"></div>
 
-      <label class="judul">Gambar (opsional)</label>
+      <label class="judul">Image (optional)</label>
       <div class="unggah" id="unggah">
-        <span id="unggahTeks">Klik atau seret gambar ke sini (JPG/PNG)</span>
+        <span id="unggahTeks">Click or drag an image here (JPG/PNG)</span>
         <img id="pratinjau" alt="" hidden>
         <input type="file" id="berkas" accept="image/*">
       </div>
 
       <div class="baris-tombol">
-        <button class="tombol utama" id="deteksi" disabled>Memuat model…</button>
-        <button class="tombol kedua" id="bersih">Bersihkan</button>
+        <button class="tombol utama" id="deteksi" disabled>Loading model…</button>
+        <button class="tombol kedua" id="bersih">Clear</button>
       </div>
       <div class="status" id="status"></div>
     </section>
 
     <section class="kartu" id="hasil">
-      <h2>Hasil</h2>
-      <p class="hasil-kosong">Masukkan teks, gambar, atau keduanya, lalu tekan <b>Deteksi</b>.</p>
+      <h2>Result</h2>
+      <p class="hasil-kosong">Enter text, an image, or both, then press <b>Detect</b>.</p>
     </section>
   </div>
 
   <section class="info">
     <div>
       <div class="kartu">
-        <h2>Cara kerja</h2>
+        <h2>How it works</h2>
         <ul>
-          <li><b>Pra-proses teks:</b> pembersihan (URL, mention, simbol), <i>case folding</i>, normalisasi slang, penghapusan stopword (kata negasi dipertahankan), stemming Sastrawi.</li>
-          <li><b>Cabang CNN:</b> TF-IDF unigram–bigram + ekspansi GloVe Top-20 berbobot (fitur bernilai 0 diisi TF-IDF kata mirip × skor kemiripan) → Conv1D → MaxPooling.</li>
-          <li><b>Cabang BiLSTM:</b> TF-IDF unigram–trigram → BiLSTM 64 unit.</li>
-          <li><b>Gambar:</b> VGG16 ImageNet (beku) → fitur 512 → Dense 128 → sigmoid.</li>
-          <li><b>Late fusion:</b> P = w·P<sub>teks</sub> + (1−w)·P<sub>gambar</sub>, ambang 0,5.</li>
+          <li><b>Text preprocessing:</b> cleaning (URLs, mentions, symbols), <i>case folding</i>, slang normalization, stopword removal (negation words are kept), Sastrawi stemming.</li>
+          <li><b>CNN branch:</b> unigram–bigram TF-IDF + weighted GloVe Top-20 expansion (zero-valued features are filled with a similar word's TF-IDF × similarity score) → Conv1D → MaxPooling.</li>
+          <li><b>BiLSTM branch:</b> unigram–trigram TF-IDF → 64-unit BiLSTM.</li>
+          <li><b>Image:</b> VGG16 ImageNet (frozen) → 512 features → Dense 128 → sigmoid.</li>
+          <li><b>Late fusion:</b> P = w·P<sub>text</sub> + (1−w)·P<sub>image</sub>, threshold 0.5.</li>
         </ul>
       </div>
     </div>
   </section>
 
   <footer>
-    Putu Satya Krisnaputra (1301220260) · Pembimbing: Erwin Budi Setiawan · Fakultas Informatika, Telkom University
+    Putu Satya Krisnaputra (1301220260) · Supervisor: Erwin Budi Setiawan · School of Computing, Telkom University
   </footer>
 </div>
 
@@ -137,7 +137,7 @@
     "selamat ya atas wisudanya, semoga sukses selalu",
     "hari ini hujan deras banget, jangan lupa bawa payung",
   ];
-  const fmt = v => v.toFixed(3).replace(".", ",");
+  const fmt = v => v.toFixed(3);
   let D = null, vgg = null, vggJanji = null, gambarRGB = null;
 
   CONTOH.forEach(t => {
@@ -157,7 +157,7 @@
 
   function muatVGG() {
     if (!vggJanji) vggJanji = (async () => {
-      $("status").textContent = "Memuat VGG16 (±59 MB, hanya sekali)…";
+      $("status").textContent = "Loading VGG16 (~59 MB, one time only)…";
       await tf.ready();
       const [man, buf] = await Promise.all([
         fetch("vgg16_manifest.json").then(r => r.json()),
@@ -188,7 +188,7 @@
     if (!file || !file.type.startsWith("image/")) return;
     $("pratinjau").src = URL.createObjectURL(file); $("pratinjau").hidden = false; $("unggahTeks").hidden = true;
     try { gambarRGB = await bacaGambar(file); muatVGG().then(() => { $("status").textContent = ""; }).catch(() => {}); }
-    catch (e) { gambarRGB = null; $("status").textContent = "Gambar tidak bisa dibaca."; }
+    catch (e) { gambarRGB = null; $("status").textContent = "The image could not be read."; }
   }
   $("berkas").onchange = e => pilihBerkas(e.target.files[0]);
   const u = $("unggah");
@@ -199,7 +199,7 @@
   $("bersih").onclick = () => {
     $("teks").value = ""; $("berkas").value = ""; gambarRGB = null;
     $("pratinjau").hidden = true; $("unggahTeks").hidden = false; $("status").textContent = "";
-    $("hasil").innerHTML = '<h2>Hasil</h2><p class="hasil-kosong">Masukkan teks, gambar, atau keduanya, lalu tekan <b>Deteksi</b>.</p>';
+    $("hasil").innerHTML = '<h2>Result</h2><p class="hasil-kosong">Enter text, an image, or both, then press <b>Detect</b>.</p>';
   };
 
   const batang = (nama, p) => `<div class="prob"><div class="atas"><span>${nama}</span><b>${fmt(p)}</b></div>
@@ -208,41 +208,41 @@
 
   $("deteksi").onclick = async () => {
     const teks = $("teks").value.trim();
-    if (!teks && !gambarRGB) { $("status").textContent = "Isi teks atau pilih gambar dulu."; return; }
-    $("deteksi").disabled = true; $("deteksi").textContent = "Memproses…";
+    if (!teks && !gambarRGB) { $("status").textContent = "Enter some text or choose an image first."; return; }
+    $("deteksi").disabled = true; $("deteksi").textContent = "Processing…";
     try {
       let rt = null, pG = null;
       if (teks) rt = D.pTeks(teks);
-      if (gambarRGB) { const m = await muatVGG(); $("status").textContent = "Menghitung fitur gambar…";
+      if (gambarRGB) { const m = await muatVGG(); $("status").textContent = "Computing image features…";
         await new Promise(r => setTimeout(r, 20)); pG = D.pGambarDariFitur(GambarCB.fitur(tf, m, gambarRGB)); }
       $("status").textContent = "";
       const pT = rt ? rt.p : null;
       const g = D.gabung(pT, pG);
-      if (!g) { $("hasil").innerHTML = '<h2>Hasil</h2><p class="hasil-kosong">Setelah pra-proses, teks tidak menyisakan kata yang bisa dinilai (semua stopword atau simbol). Coba teks lain atau tambahkan gambar.</p>'; return; }
+      if (!g) { $("hasil").innerHTML = '<h2>Result</h2><p class="hasil-kosong">After preprocessing, no scorable words are left in the text (only stopwords or symbols). Try other text or add an image.</p>'; return; }
       const cb = g.p >= D.ambang;
-      let h = `<h2>Hasil</h2><div class="putusan ${cb ? "cb" : "aman"}"><div class="besar">${cb ? "Cyberbullying" : "Bukan cyberbullying"}</div>
-        <div class="kecil">Probabilitas akhir ${fmt(g.p)} · ambang 0,5</div></div>`;
-      if (pT != null) h += batang("P<sub>teks</sub> (CNN-BiLSTM + GloVe)", pT);
-      if (pG != null) h += batang("P<sub>gambar</sub> (VGG16)", pG);
-      if (pT != null && pG != null) h += batang("P<sub>akhir</sub> (late fusion)", g.p);
+      let h = `<h2>Result</h2><div class="putusan ${cb ? "cb" : "aman"}"><div class="besar">${cb ? "Cyberbullying" : "Not cyberbullying"}</div>
+        <div class="kecil">Final probability ${fmt(g.p)} · threshold 0.5</div></div>`;
+      if (pT != null) h += batang("P<sub>text</sub> (CNN-BiLSTM + GloVe)", pT);
+      if (pG != null) h += batang("P<sub>image</sub> (VGG16)", pG);
+      if (pT != null && pG != null) h += batang("P<sub>final</sub> (late fusion)", g.p);
       if (rt && rt.bersih) {
-        h += `<details open><summary>Teks setelah pra-proses</summary><p class="mono">${esc(rt.bersih)}</p>
-          <p style="font-size:13px;color:var(--redup)">${rt.dikenal} fitur TF-IDF cabang CNN dikenali dari kosakata data latih.</p></details>`;
+        h += `<details open><summary>Text after preprocessing</summary><p class="mono">${esc(rt.bersih)}</p>
+          <p style="font-size:13px;color:var(--redup)">${rt.dikenal} CNN-branch TF-IDF features matched the training vocabulary.</p></details>`;
         const isi = rt.diisi.slice(0, 15);
-        h += `<details><summary>Ekspansi GloVe (${rt.diisi.length} fitur terisi)</summary>` + (isi.length
-          ? `<table><tr><th>Fitur kosong</th><th>Diisi dari kata mirip</th><th class="angka">Kemiripan</th></tr>` +
+        h += `<details><summary>GloVe expansion (${rt.diisi.length} features filled)</summary>` + (isi.length
+          ? `<table><tr><th>Empty feature</th><th>Filled from similar word</th><th class="angka">Similarity</th></tr>` +
             isi.map(([a, b, s]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td><td class="angka">${fmt(s)}</td></tr>`).join("") + "</table>" +
-            (rt.diisi.length > 15 ? `<p style="font-size:13px;color:var(--redup)">Ditampilkan 15 dengan kemiripan tertinggi.</p>` : "")
-          : `<p style="font-size:13px;color:var(--redup)">Tidak ada fitur yang diisi.</p>`) + "</details>";
+            (rt.diisi.length > 15 ? `<p style="font-size:13px;color:var(--redup)">Showing the 15 with the highest similarity.</p>` : "")
+          : `<p style="font-size:13px;color:var(--redup)">No features were filled.</p>`) + "</details>";
       }
       $("hasil").innerHTML = h;
     } catch (e) {
-      console.error(e); $("status").textContent = "Terjadi kesalahan: " + e.message;
-    } finally { $("deteksi").disabled = false; $("deteksi").textContent = "Deteksi"; }
+      console.error(e); $("status").textContent = "An error occurred: " + e.message;
+    } finally { $("deteksi").disabled = false; $("deteksi").textContent = "Detect"; }
   };
 
-  muatTeks().then(() => { $("deteksi").disabled = false; $("deteksi").textContent = "Deteksi"; })
-    .catch(e => { $("status").textContent = "Model gagal dimuat: " + e.message; });
+  muatTeks().then(() => { $("deteksi").disabled = false; $("deteksi").textContent = "Detect"; })
+    .catch(e => { $("status").textContent = "Failed to load the model: " + e.message; });
 })();
 </script>
 </body>
