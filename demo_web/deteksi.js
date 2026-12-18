@@ -1,6 +1,6 @@
-/* Deteksi cyberbullying multimodal — inferensi di browser.
- * Port dari praproses_v2.py + model rK3 (Hybrid CNN-BiLSTM + ekspansi GloVe berbobot) + VGG16 late fusion.
- * Bobot model diekspor dari model_teks.keras / model_gambar.keras (fold 0, seed 42). */
+/* Multimodal cyberbullying detection — in-browser inference.
+ * Port of praproses_v2.py + the rK3 model (Hybrid CNN-BiLSTM + weighted GloVe expansion) + VGG16 late fusion.
+ * Model weights are exported from model_teks.keras / model_gambar.keras (fold 0, seed 42). */
 (function (root) {
   "use strict";
 
@@ -42,7 +42,7 @@
       this.ambang = cfg.info.ambang;
     }
 
-    // ---------------- pra-proses (sama dengan praproses_v2)
+    // ---------------- preprocessing (same as praproses_v2)
     bersihkan(teks) {
       let t = unescapeHtml(String(teks));
       t = t.replace(/https?:\/\/\S+|www\.\S+/g, " ");
@@ -70,7 +70,7 @@
     }
     praproses(teks) { return this.stopwordStem(this.bersihkan(teks)); }
 
-    // ---------------- TF-IDF (sklearn: hitungan mentah x idf, lalu normalisasi L2)
+    // ---------------- TF-IDF (sklearn: raw counts x idf, then L2 normalization)
     tfidf(teks, vocab, ngram, idf) {
       const tok = teks.match(/\b[a-z]+\b/g) || [];
       const x = new Float32Array(idf.length);
@@ -86,7 +86,7 @@
       return x;
     }
 
-    // ---------------- ekspansi GloVe berbobot (cabang CNN)
+    // ---------------- weighted GloVe expansion (CNN branch)
     ekspansi(x0) {
       const { eks_idx: idx, eks_top: top, eks_W: W } = this.w;
       const K = top.shape[1], J = idx.length;
@@ -106,7 +106,7 @@
       return { x, diisi };
     }
 
-    // ---------------- model teks: Conv1D(64,5,same,relu)->MaxPool5->Flatten || BiLSTM(64)->LeakyReLU->GMP -> Dense32 relu -> sigmoid
+    // ---------------- text model: Conv1D(64,5,same,relu)->MaxPool5->Flatten || BiLSTM(64)->LeakyReLU->GMP -> Dense32 relu -> sigmoid
     modelTeks(xc, xb) {
       const w = this.w, F = this.Fc, NF = 64, P = Math.floor(F / 5);
       const flat = new Float32Array(P * NF + 128);
@@ -124,7 +124,7 @@
         }
         for (let f = 0; f < NF; f++) flat[p * NF + f] = kol[f];
       }
-      // BiLSTM pada 1 langkah waktu (h0 = c0 = 0)
+      // BiLSTM over 1 time step (h0 = c0 = 0)
       const nz = [];
       for (let j = 0; j < xb.length; j++) if (xb[j]) nz.push(j);
       const sig = v => 1 / (1 + Math.exp(-v));
@@ -134,7 +134,7 @@
         for (let u = 0; u < 64; u++) {
           const i = sig(z[u]), c = i * Math.tanh(z[128 + u]), og = sig(z[192 + u]);
           const h = og * Math.tanh(c);
-          flat[P * NF + o + u] = h > 0 ? h : 0.001 * h; // LeakyReLU 0.001; GlobalMaxPool atas 1 langkah = identitas
+          flat[P * NF + o + u] = h > 0 ? h : 0.001 * h; // LeakyReLU 0.001; GlobalMaxPool over 1 step = identity
         }
       };
       lstm(w.lf_k, w.lf_b, 0);
@@ -158,7 +158,7 @@
       return { p: this.modelTeks(x, xb), bersih, diisi, dikenal };
     }
 
-    // fitur GAP VGG16 (512) -> standardisasi -> Dense128 relu -> sigmoid
+    // VGG16 GAP features (512) -> standardization -> Dense128 relu -> sigmoid
     pGambarDariFitur(f) {
       const w = this.w, h = Float32Array.from(w.g0_b);
       for (let i = 0; i < 512; i++) {
